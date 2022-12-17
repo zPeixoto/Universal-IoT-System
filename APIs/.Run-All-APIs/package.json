@@ -1,0 +1,16 @@
+{
+  "name": "run-all-apis",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start-all": "concurrently \"cd ../DataExchangeService && npm run start\" \"cd ../UsersService && npm run start\" \"cd ../In-appNotificationService && npm run start\" \"cd ../OTA-UploadService && npm run start\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "ts-node-dev": "^2.0.0"
+  }
+}

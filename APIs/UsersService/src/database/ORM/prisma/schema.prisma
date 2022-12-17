@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  password      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  avatar        String?
+  Devices       Devices[]
+  RefreshToken  RefreshUserToken[]
+}
+
+model Devices {
+  id            String   @id @default(uuid())
+  password      String
+  user          Users?   @relation(fields: [userId], references: [id])
+  userId        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  RefreshToken  RefreshDeviceToken[]
+}
+
+model RefreshUserToken {
+  id          String  @id @default(uuid())
+  expiresIn   Int
+  user        Users   @relation(fields: [userId], references: [id])
+  userId      String
+}
+
+model RefreshDeviceToken {
+  id          String    @id @default(uuid())
+  expiresIn   Int
+  device      Devices   @relation(fields: [deviceId], references: [id])
+  deviceId    String
+}
+
+

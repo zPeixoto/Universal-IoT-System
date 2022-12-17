@@ -1,0 +1,57 @@
+import { Response, NextFunction }  from 'express';
+import { Server } from 'socket.io';
+import { ISocketParamsRequest } from '../interfaces';
+import httpServer from 'http';
+import { filterNotificationService as filterNotification } from '@services/FilterNotificationService';
+
+class WebSocketServer{
+
+  // Propriedades
+  private io: Server;
+  private connectedUsers: { [key: string]: any } = new Object();
+  
+  // Middlewares
+  public reqDefinitionMiddleware = (request: ISocketParamsRequest, res: Response, next: NextFunction) => {
+    request.io = this.io;
+    request.connectedUsers = this.connectedUsers;
+
+    next();
+  };
+
+  // Construtor
+  constructor(server: httpServer.Server ){
+    this.io = new Server(server, {
+      //allowUpgrades: false
+    });
+  }
+  
+  // Funções
+  public connectionEvent(){
+    this.io.on('connection', async (socket) => {
+      try {
+        const user_id = socket.handshake.query.user_id as string;
+        const inLast = socket.handshake.query.inlast as string
+        
+        this.connectedUsers[user_id] = socket.id;
+        console.log(this.connectedUsers);
+  
+        const notifications = await filterNotification.inLast_X_Hours(inLast);
+        socket.send({ notifications: notifications, unixTimeStamp: Date.now().toString() })
+  
+        socket.on('disconnect', () => {
+          console.log("Desconectou-se");
+          delete this.connectedUsers[user_id];
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    });
+  }
+}
+
+export default WebSocketServer;
+
+
+
+
+

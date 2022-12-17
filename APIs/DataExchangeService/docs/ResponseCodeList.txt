@@ -1,0 +1,9 @@
+
+0x00 -> Autenticação efetuado com sucesso
+0x01 -> Token validado com sucesso
+
+0x128 -> There is no session id available in the received token.
+0x129 -> Invalid token.
+0x130 -> There is no id available in the received token.
+0x131 -> Device ID does not exist.
+0x132 -> Incorrect password.

@@ -1,0 +1,14 @@
+{
+  "files.associations": {
+    "*.txt": "plaintext",
+    "regex": "cpp",
+    "random": "cpp",
+    "array": "cpp",
+    "string": "cpp",
+    "string_view": "cpp",
+    "sstream": "cpp",
+    "bitset": "cpp",
+    "initializer_list": "cpp",
+    "utility": "cpp"
+  }
+}

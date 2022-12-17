@@ -1,0 +1,14 @@
+Arduino
+com espota.exe
+-> "C:\Users\plsx\.platformio\packages\framework-arduinoespressif32\tools\espota.exe" -i 192.168.1.232 -p 3232 -f "D:\Dissertação 2019-2029\Trabalho Prático\back-end\APIs\OTA-UploadService\bin_files\arduino\Ola Arduino\spiffs.bin" -d -s
+com espota.py
+-> python "D:\Dissertação 2019-2029\Trabalho Prático\back-end\APIs\OTA-UploadService\tools\espota.py" -i 192.168.1.232 -p 3232 -f "D:\Dissertação 2019-2029\Trabalho Prático\back-end\APIs\OTA-UploadService\bin_files\arduino\Ola Arduino\spiffs.bin" -d -s
+
+Micropython
+-> python "C:\Users\plsx\.platformio\packages\framework-arduinoespressif32\tools\esptool.py" --chip esp32 --port COM6 erase_flash
+-> python "C:\Users\plsx\.platformio\packages\framework-arduinoespressif32\tools\esptool.py" --chip esp32 --port COM6 --baud 460800 write_flash -z 0x1000 "C:\Users\plsx\Documents\PlatformIO\Projects\ESP32 as ISP-OTA\ota_programs\Ola Micropython\esp32-20220618-v1.19.1.bin"
+-> "C:\Users\plsx\.platformio\packages\framework-arduinoespressif32\tools\espota.exe" -i 192.168.1.232 -p 3232 -f "C:\Users\plsx\Documents\PlatformIO\Projects\ESP32 as ISP-OTA\ota_programs\Ola Python\spiffs.bin" -d -s
+
+ESPDruino
+-> python "C:\Users\plsx\.platformio\packages\framework-arduinoespressif32\tools\esptool.py" --chip esp32 --port COM6 --baud 921600 write_flash -z --flash_mode dio --flash_freq 40m --flash_size detect 0x1000 "C:\Users\plsx\Documents\PlatformIO\Projects\ESP32 as ISP-OTA\ota_programs\Ola Espruino\2v15\bootloader.bin" 0x10000 "C:\Users\plsx\Documents\PlatformIO\Projects\ESP32 as ISP-OTA\ota_programs\Ola Espruino\2v15\espruino_esp32.bin" 0x8000 "C:\Users\plsx\Documents\PlatformIO\Projects\ESP32 as ISP-OTA\ota_programs\Ola Espruino\2v15\partitions_espruino.bin"
+

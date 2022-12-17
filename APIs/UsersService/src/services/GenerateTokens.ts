@@ -1,0 +1,67 @@
+import RefreshTokenRepository from "@database/ORM/prisma/repositories/RefreshTokenRepository";
+import { isAfter ,addMinutes, getUnixTime } from 'date-fns';
+import TokenProvider from '@utils/GenerateTokenProvider/TokenProvider';
+import AppError from '@errors/AppError';
+import tokenConfig from '@config/tokens';
+
+class RefreshToken{
+  private refreshTokenRepository;
+
+  constructor(){
+    this.refreshTokenRepository = new RefreshTokenRepository();
+  }
+
+  public async createRefreshToken(userId: string){
+
+    const jwt_reafreshToken = tokenConfig.jw_refreshToken;
+    const expiresIn = getUnixTime(addMinutes(new Date(), Number(jwt_reafreshToken.expiresIn.slice(0, -1))));
+
+    await this.refreshTokenRepository.deleteAllRefreshTokenById(userId);
+
+    return this.refreshTokenRepository.createRefreshToken(userId, expiresIn);
+  }
+
+  public async refreshSessionToken(id: string){
+    const refreshToken = await this.refreshTokenRepository.findById(id);
+
+    if (!refreshToken) {
+      throw new AppError('Invalid refresh token', 401);
+    }
+
+    const jwt_userToken = tokenConfig.jwt_userToken;
+    const userToken = await TokenProvider.generateToken(jwt_userToken.secret!, refreshToken.userId, jwt_userToken.expiresIn);
+
+    const refreshTokenExpired = isAfter(getUnixTime(new Date()), refreshToken.expiresIn)
+
+    if(refreshTokenExpired){
+      await this.refreshTokenRepository.deleteAllRefreshTokenById(refreshToken.userId);
+      return { newUserToken: userToken, newRefreshToken: await this.createRefreshToken(refreshToken.userId)}
+    }
+
+    return { newUserToken: userToken };
+
+  }
+
+  public async refreshAssociationToken(id: string){
+    const refreshToken = await this.refreshTokenRepository.findById(id);
+
+    if (!refreshToken) {
+      throw new AppError('Invalid refresh token', 401);
+    }
+
+    const jwt_associationToken = tokenConfig.jwt_associationToken;
+    const associationToken = await TokenProvider.generateToken(jwt_associationToken.secret!, refreshToken.userId, jwt_associationToken.expiresIn);
+
+    const refreshTokenExpired = isAfter(getUnixTime(new Date()), refreshToken.expiresIn);
+
+    if(refreshTokenExpired){
+      await this.refreshTokenRepository.deleteAllRefreshTokenById(refreshToken.userId);
+      return { newAssociationToken: associationToken, newRefreshToken: await this.createRefreshToken(refreshToken.userId)}
+    }
+
+    return { newAssociationToken: associationToken };
+
+  }
+}
+
+export default RefreshToken;
