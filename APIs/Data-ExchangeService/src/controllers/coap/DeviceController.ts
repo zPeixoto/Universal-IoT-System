@@ -18,7 +18,7 @@ class DeviceController{
             res.end(JSON.stringify({ message: error.message }));
         }else{
             let data: IAuthDevice = JSON.parse(req.payload.toString().replace(/[']/g, "\""));
-            
+
             if(data.sessionToken){ // Autenticação com token de autenticação 
                 try {
                     const msg = await ReadDeviceService.verifyAuthToken(data.sessionToken);

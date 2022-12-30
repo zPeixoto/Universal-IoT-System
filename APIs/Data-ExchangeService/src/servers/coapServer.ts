@@ -12,7 +12,6 @@ class CoAPServer{
   // Construtor
   constructor(){
     this._server = coapServer.createServer(async (req, res) => { 
-
       let selectedRoute = routes[req.url as keyof typeof routes];
    
       if(!selectedRoute){

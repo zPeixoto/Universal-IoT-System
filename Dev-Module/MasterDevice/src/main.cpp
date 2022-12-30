@@ -15,10 +15,11 @@
 #include <DNSServer.h>
 #include <SPI.h>
 #include "defines.h"
+#include <FS.h>
 
 //WiFi connection info
-char ssid[25]; //= "HOME-WIFI";
-char password[25]; //= "SWIOXCUOBEYASQMC"; // 32 + 1 
+char ssid[25];
+char password[25];
 
 const char ssidServer[] = "Master_G2HCQX1WWO";
 
@@ -43,7 +44,7 @@ IPAddress subnet(255, 255, 255, 0);
 StaticJsonDocument<1024> packageCoAP_doc;
 StaticJsonDocument<1024> packageHTTP_doc;
 StaticJsonDocument<1024> packageSerial_doc;
-StaticJsonDocument<1024> spiffs_doc;
+StaticJsonDocument<4096> spiffs0_doc;
 
 byte function = 0;
 // 1º Byte menos significativo -> 0: Dispositivo sem conexão efetuada com o servidor CoAP 
@@ -68,11 +69,14 @@ boolean stringComplete = false;
 unsigned char flash_wait_for_write = 0;
 unsigned long start_time, total_time;
 
+fs::SPIFFSFS SPIFFS0;
+fs::SPIFFSFS SPIFFS1;
+
 void resetMode(JsonDocument& _doc);
 void infoHandler(char* infoText, unsigned short int firstDelay, unsigned short int secondDelay);
 void errorHandler(char* errorText, unsigned short int firstDelay, unsigned short int secondDelay);
-void readSpiffsData(const char *path, JsonDocument& _doc);
-bool writeSpiffsData(const JsonDocument& _doc);
+void readSpiffsData(fs::SPIFFSFS& SPIFFS, const char *path, JsonDocument& _doc);
+bool writeSpiffsData(fs::SPIFFSFS& SPIFFS, const char *path, const JsonDocument& _doc);
 bool start_WIFI_MODE_STA(const char *ssid, const char *password);
 void start_WIFI_MODE_APSTA(const char *ssid, const char *password = "");
 void callback_serverObserver(CoapPacket &packet, IPAddress ip, int port);
@@ -94,15 +98,15 @@ void resetMode(JsonDocument& _doc){
     _doc["refreshDeviceToken"] = "";
     _doc["deviceSessionToken"] = "";
     _doc["deviceAssociationToken"] = "";
-    writeSpiffsData(_doc);
+    writeSpiffsData(SPIFFS0, "/storage.txt", _doc);
 
-    Serial.println(spiffs_doc["ssid"].as<String>());
-    Serial.println(spiffs_doc["password"].as<String>());
-    Serial.println(spiffs_doc["deviceID"].as<String>());
-    Serial.println(spiffs_doc["devicePass"].as<String>());
-    Serial.println(spiffs_doc["refreshDeviceToken"].as<String>());
-    Serial.println(spiffs_doc["deviceSessionToken"].as<String>());
-    Serial.println(spiffs_doc["deviceAssociationToken"].as<String>());
+    Serial.println(spiffs0_doc["ssid"].as<String>());
+    Serial.println(spiffs0_doc["password"].as<String>());
+    Serial.println(spiffs0_doc["deviceID"].as<String>());
+    Serial.println(spiffs0_doc["devicePass"].as<String>());
+    Serial.println(spiffs0_doc["refreshDeviceToken"].as<String>());
+    Serial.println(spiffs0_doc["deviceSessionToken"].as<String>());
+    Serial.println(spiffs0_doc["deviceAssociationToken"].as<String>());
 
     // // VERFICAR A PARTIR DAQUI    
     // // CoAP SERVER|CLIENT
@@ -132,7 +136,7 @@ void infoHandler(char* infoText, unsigned short int firstDelay, unsigned short i
       delay(secondDelay);
       Serial.println(infoText);
       if(millis() >= previousTime + 5000){
-        resetMode(spiffs_doc);
+        resetMode(spiffs0_doc);
         return;
       }
     }else{
@@ -160,14 +164,14 @@ void errorHandler(char* errorText, unsigned short int firstDelay, unsigned short
 }
 
 // Testada e a funcionar!
-void readSpiffsData(const char *path, JsonDocument& _doc){
+void readSpiffsData(fs::SPIFFSFS& SPIFFS, const char *path, JsonDocument& _doc){
   File file = SPIFFS.open(path, "r");
 
   if(!file){
     handle_unexpected_events(4);
   }
 
-  Serial.println("File Content:");
+  // Serial.println("File Content:");
 
   // int i = 0;
   // while (file.available()>0){
@@ -186,17 +190,18 @@ void readSpiffsData(const char *path, JsonDocument& _doc){
 }
 
 // Testada e a funcionar!
-bool writeSpiffsData(const JsonDocument& _doc){
+bool writeSpiffsData(fs::SPIFFSFS& SPIFFS, const char *path, const JsonDocument& _doc){
   //Open the file
-  File file = SPIFFS.open("/storage.txt", "w");
+  File file = SPIFFS.open(path, "w");
 
   if(!file){
+    Serial.println("Erro ao abrir o arquivo para escrita");
     return false;
   }
-
+  
   serializeJson(_doc, file);
 
-  //Close the file
+  // Close the file
   file.close();
   Serial.println("Write successful");
   return true;
@@ -259,12 +264,6 @@ bool start_WIFI_MODE_STA(const char *ssid, const char *password){
     esp_task_wdt_reset();
   }
 
-  Serial.println(F(""));
-  Serial.println(F("WiFi connected"));
-
-  // Print the IP address of client
-  Serial.println(WiFi.localIP());
-  
   return true;
 }
 
@@ -281,7 +280,6 @@ void start_WIFI_MODE_APSTA(const char *ssid, const char *password){
 }
 
 
-
 unsigned char flash_get_status(void) {
   unsigned char c;
 
@@ -296,8 +294,7 @@ unsigned char flash_get_status(void) {
   return c;
 }
 
-void write_pause(void)
-{
+void write_pause(void){
   if (flash_wait_for_write) {
     do {
     } while (flash_get_status() & STAT_WIP);
@@ -306,8 +303,7 @@ void write_pause(void)
   }
 }
 
-void flash_read_id(uint16_t id[])
-{
+void flash_read_id(uint16_t id[]){
   write_pause();
 
   //set control register
@@ -406,8 +402,8 @@ void flash_binary(const char *path, unsigned long address) {
 
   for (int k = 0; k < 4096; k++) rbuf[k] = k;
 
-  Serial.printf("\n\nOpening file %s from SPIFFS", path);
-  File file = SPIFFS.open(path);
+  Serial.printf("\n\nOpening file %s from SPIFFS1", path);
+  File file = SPIFFS1.open(path);
 
   if (!file || file.isDirectory()) {
     Serial.println("- failed to open file for reading");
@@ -457,14 +453,48 @@ void flash_binary(const char *path, unsigned long address) {
   file.close();
 }
 
-void flashMemory(){ 
+void listDir(fs::FS &fs, const char * dirname, uint8_t levels) {
+  Serial.printf("Listing directory: %s\r\n", dirname);
+
+  File root = fs.open(dirname);
+  if (!root) {
+    Serial.println("- failed to open directory");
+    return;
+  }
+  if (!root.isDirectory()) {
+    Serial.println(" - not a directory");
+    return;
+  }
+
+  File file = root.openNextFile();
+  while (file) {
+    if (file.isDirectory()) {
+      Serial.print("  DIR : ");
+      Serial.println(file.name());
+      if (levels) {
+        listDir(fs, file.name(), levels - 1);
+      }
+    } else {
+      Serial.print("  FILE: ");
+      Serial.print(file.name());
+      Serial.print("\tSIZE: ");
+      Serial.println(file.size());
+    }
+    file = root.openNextFile();
+  }
+}
+
+void flashMemory(){
+  if(!SPIFFS1.begin(true, "/spiffs1", 10U, "spiffs1")){
+    handle_unexpected_events(2);
+  }
+
   //disable target
   digitalWrite(CPU, LOW);
   digitalWrite(UPLOAD_ENABLE, HIGH);
   delay(10);
 
   if (flash_detected()) {
-
     Serial.println("\nEnabling target");
     delay(1000);
 
@@ -492,19 +522,19 @@ void flashMemory(){
 
   digitalWrite(UPLOAD_ENABLE, LOW);
   digitalWrite(CPU, HIGH);
-
+  SPIFFS1.end();
   delay(1000);
 }
 
 
-
+// CoAP
 void callback_response(CoapPacket &packet, IPAddress ip, int port){
   //Serial.println("[Coap Response got]");
   
   char p[packet.payloadlen + 1];
   memcpy(p, packet.payload, packet.payloadlen);
   p[packet.payloadlen] = NULL;
-  //Serial.println(p);
+  Serial.println(p);
 
   if(!deserializeJSON(packageCoAP_doc, p)){
     war=0x01;
@@ -512,28 +542,28 @@ void callback_response(CoapPacket &packet, IPAddress ip, int port){
   }
 
   if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x00){ // Autenticação efetuado com sucesso -> 0x00
-    spiffs_doc["deviceSessionToken"] = packageCoAP_doc["sessionToken"];
-    spiffs_doc["refreshDeviceToken"] = packageCoAP_doc["refreshDeviceToken"]["id"];
+    spiffs0_doc["deviceSessionToken"] = packageCoAP_doc["sessionToken"];
+    spiffs0_doc["refreshDeviceToken"] = packageCoAP_doc["refreshDeviceToken"]["id"];
     
-    if(!writeSpiffsData(spiffs_doc)){
+    if(!writeSpiffsData(SPIFFS0, "/storage.txt", spiffs0_doc)){
       war=0x02;
       return;
     }
-    
-    // WiFi.mode(WIFI_STA); APAGAR?
-    function = function | 0x01; // Dispositivo com conexão efetuada com o servidor CoAP 
+
+    function = function | 0x01; // Dispositivo com conexão efetuada com o servidor CoAP     
+
   }else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x01){
     Serial.println("Token validado!");
     function = function | 0x01;
   } else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x129){ // Token Inválido
-    sprintf(package, "{'id':'%s','password':'%s'}", spiffs_doc["deviceID"].as<const char*>(), spiffs_doc["devicePass"].as<const char*>());
+    sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
     coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
   } else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x131){ // Incorret Username
     handle_unexpected_events(0, 1);
   } else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x132){ // Incorret Password
     handle_unexpected_events(0, 1);
   }else{
-    //Serial.println("[INVALID CoAP RESPONSE] Reposta recebida do servidor CoAP inválida");
+    Serial.println("[INVALID CoAP RESPONSE] Reposta recebida do servidor CoAP inválida");
   }
 }
 
@@ -620,12 +650,12 @@ void handleBody_connection(AsyncWebServerRequest *request, uint8_t *data, size_t
     return;
   }
 
-  spiffs_doc["ssid"] = packageHTTP_doc["ssid"];
-  spiffs_doc["password"] = packageHTTP_doc["password"];
-  spiffs_doc["deviceAssociationToken"] = packageHTTP_doc["deviceAssociationToken"];
+  spiffs0_doc["ssid"] = packageHTTP_doc["ssid"];
+  spiffs0_doc["password"] = packageHTTP_doc["password"];
+  spiffs0_doc["deviceAssociationToken"] = packageHTTP_doc["deviceAssociationToken"];
 
   if(begin_WIFI_MODE_STA(packageHTTP_doc["ssid"], packageHTTP_doc["password"])){
-    sprintf(package, "{'id':'%s','password':'%s'}", spiffs_doc["deviceID"].as<const char*>(), spiffs_doc["devicePass"].as<const char*>());
+    sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
     coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
 
     previousTime = millis();
@@ -676,7 +706,7 @@ void start_OTA(){
       Serial.println("Start updating " + type);
     })
     .onEnd([]() {
-      flashMemory();      
+      flashMemory();         
       Serial.println("\nEnd");
     })
     .onProgress([](unsigned int progress, unsigned int total) {
@@ -691,9 +721,7 @@ void start_OTA(){
       else if (error == OTA_END_ERROR) Serial.println("End Failed");
     });
 
-  ArduinoOTA.setPartitionLabel("spiffs");
-  Serial.println(ArduinoOTA.getPartitionLabel());
-
+  ArduinoOTA.setPartitionLabel("spiffs1");
   ArduinoOTA.begin();
 }
 
@@ -759,7 +787,6 @@ void setup() {
   pinMode(MOSI, OUTPUT);
   pinMode(SCK, OUTPUT);
 
-
   digitalWrite(ERROR_LED, LOW);
   digitalWrite(WARNING_LED, LOW);
 
@@ -773,23 +800,38 @@ void setup() {
   Serial.begin(115200);  // Start serial port
   SPI.begin(SCK, MISO, MOSI, CSPIN); // sck, miso, mosi, ss (ss can be any GPIO)
 
-
-  if(!SPIFFS.begin(true)){
+  if(!SPIFFS0.begin(true, "/spiffs0", 10U, "spiffs0")){
     handle_unexpected_events(2);
   }
 
-  readSpiffsData("/storage.txt", spiffs_doc);
+  if(!SPIFFS1.begin(true, "/spiffs1", 10U, "spiffs1")){
+    handle_unexpected_events(2);
+  }
+  
+  Serial.println(SPIFFS0.totalBytes());
+  Serial.println(SPIFFS1.totalBytes());
 
-  Serial.println(spiffs_doc["ssid"].as<String>());
-  Serial.println(spiffs_doc["password"].as<String>());
-  Serial.println(spiffs_doc["deviceID"].as<String>());
-  Serial.println(spiffs_doc["devicePass"].as<String>());
-  Serial.println(spiffs_doc["refreshDeviceToken"].as<String>());
-  Serial.println(spiffs_doc["deviceSessionToken"].as<String>());
-  Serial.println(spiffs_doc["deviceAssociationToken"].as<String>());
+  Serial.println("Arquivos na Partição: SPIFFS 0");
+  listDir(SPIFFS0, "/", 0);
 
+  Serial.println();
+
+  Serial.println("Arquivos na Partição: SPIFFS 1");
+  listDir(SPIFFS1, "/", 0);
+  SPIFFS1.end();
+
+  readSpiffsData(SPIFFS0, "/storage.txt", spiffs0_doc);
+
+  Serial.println(spiffs0_doc["ssid"].as<String>());
+  Serial.println(spiffs0_doc["password"].as<String>());
+  Serial.println(spiffs0_doc["deviceID"].as<String>());
+  Serial.println(spiffs0_doc["devicePass"].as<String>());
+  Serial.println(spiffs0_doc["refreshDeviceToken"].as<String>());
+  Serial.println(spiffs0_doc["deviceSessionToken"].as<String>());
+  Serial.println(spiffs0_doc["deviceAssociationToken"].as<String>());
+  
   WiFi.mode(WIFI_STA); // Obrigatório (sem esta instrução o coap não é iniciado)
-  startCoAP(); // CoAP SERVER|CLIENT
+  startCoAP();         // CoAP SERVER|CLIENT
   start_OTA();
 
   dnsServer.setTTL(300);
@@ -797,18 +839,19 @@ void setup() {
   dnsServer.start(DNS_PORT, DNS_URL, local_IP);
 
   // Registo de Device
-  if(spiffs_doc["ssid"] != ""){
-    if(start_WIFI_MODE_STA(spiffs_doc["ssid"], spiffs_doc["password"])){
-      if(spiffs_doc["deviceSessionToken"] != ""){  // Com token de autenticação
-        sprintf(package, "{'sessionToken':'%s'}", spiffs_doc["deviceSessionToken"].as<const char*>());
+  if(spiffs0_doc["ssid"] != ""){
+    if(start_WIFI_MODE_STA(spiffs0_doc["ssid"], spiffs0_doc["password"])){
+      if(spiffs0_doc["deviceSessionToken"] != ""){  // Com token de autenticação
+        sprintf(package, "{'sessionToken':'%s'}", spiffs0_doc["deviceSessionToken"].as<const char*>());
         Serial.println(package);
         coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
       }else{  // Sem token de autenticação
-        sprintf(package, "{'id':'%s','password':'%s'}", spiffs_doc["deviceID"].as<const char*>(), spiffs_doc["devicePass"].as<const char*>());
+        sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
         coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
       }
 
       previousTime = millis();
+      Serial.print(F("Connecting to CoAP Server..."));
       while((function & 0x01) != 1){
         Serial.print(F("."));
         if(previousTime + 10000 < millis()){ // aumentar para 15 segundos? 
@@ -841,20 +884,20 @@ void loop() {
   }
   
   // EVENT SERIAL SLAVE -> MASTER
-  if (stringComplete) {
-    sprintf(package, "{'deviceId':'%s','content':'%s'}", spiffs_doc["deviceID"].as<const char*>(), inputSerial);
+  // if (stringComplete) {
+  //   sprintf(package, "{'deviceId':'%s','content':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), inputSerial);
   
-    Serial.println(package);
-    coap.post(ip, CoAP_PORT, "data_exchange_device-to-user", package, strlen(package));
+  //   Serial.println(package);
+  //   coap.post(ip, CoAP_PORT, "data_exchange_device-to-user", package, strlen(package));
 
-    inputSerial[0] = '\0';
-    stringComplete = false;
-  }
+  //   inputSerial[0] = '\0';
+  //   stringComplete = false;
+  // }
 
   // TEM QUE SER ASSINCRONO
   // if(digitalRead(14) == 1){
   //   if(millis() >= previousTime + 5000){
-  //     resetMode(spiffs_doc);
+  //     resetMode(spiffs0_doc);
   //   }
   // }
 

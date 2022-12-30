@@ -4,3 +4,6 @@
 .vscode/launch.json
 .vscode/ipch
 /data/storage.txt
+/docs
+/spiffs
+spiffs.bin

@@ -1,6 +1,6 @@
 #define RESET_BUTTON 14
-#define ERROR_LED 13
-#define WARNING_LED 4
+#define ERROR_LED 26
+#define WARNING_LED 25
 
 #define DNS_PORT 53
 #define CoAP_PORT 5683

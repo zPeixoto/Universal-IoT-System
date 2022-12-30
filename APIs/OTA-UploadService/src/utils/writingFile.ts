@@ -1,26 +1,32 @@
 import fs from "fs";
-import tmp from "tmp";
+import * as tmp from "tmp";
 import path from 'path';
-import crypto from 'crypto'; // Modulo do node
+import { IFiles } from "../database/drivers/mongoose/model/UploadDevice";
+
+interface IWritingFileResult {
+  path: string;
+  cleanupCallback: () => void;
+}
 
 const tmpFolder = path.resolve(__dirname, '..', '..', 'tmp');
 
-export const writingFile = (spiffsFile: Buffer, originalFileName: string): string => {
-  const fileHash = crypto.randomBytes(10).toString('hex');
-  const fileName = `${fileHash}-${originalFileName}`;
-  
-  tmp.file({ name: fileName, tmpdir: tmpFolder }, (err, path, fd, cleanupCallback) => {
-    if (err)
-      throw err;
-
-    console.log('File: ', path);
-    console.log('Filedescriptor: ', fd);
-
-    fs.appendFile(path, spiffsFile, function (err) {
+export const writingFile = (files: IFiles[], userId: string): Promise<IWritingFileResult> => {
+  return new Promise((resolve, reject) => {
+    tmp.dir({ prefix: userId, tmpdir: tmpFolder, unsafeCleanup: true }, (err, path, cleanupCallback) => {
       if (err)
-        throw err;
+        reject(err);
+      
+      console.log('File: ', path);
+      const filesPath = `${path}/user_files`;
+
+      // Só cria se existir!
+      fs.mkdirSync(filesPath);
+
+      for (const oneFile of files) {
+        fs.appendFileSync(`${filesPath}/${oneFile.nameFile}`, oneFile.file);
+      }
+
+      resolve({ path, cleanupCallback });
     });
   });
-
-  return fileName;
 }

@@ -51,4 +51,4 @@ const uploadDeviceSchema = new Schema(
 );
 
 
-export default mongoose.model<IUploadDevice>('UploadDevice', uploadDeviceSchema);
+export default mongoose.model<IUploadDevice>('Uploads', uploadDeviceSchema);
