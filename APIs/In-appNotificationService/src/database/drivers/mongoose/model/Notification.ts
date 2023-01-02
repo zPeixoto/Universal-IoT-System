@@ -37,10 +37,10 @@ const notificationSchema = new Schema(
         timestamps: true,
         versionKey: false
     }
-);
+); 
 
 notificationSchema.method('transform', function() {
-    var obj = this.toObject();
+    var obj: any = this.toObject();
 
     //Rename fields
     obj.id = obj._id;

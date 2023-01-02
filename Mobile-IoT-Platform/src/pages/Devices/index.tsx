@@ -33,7 +33,6 @@ const Devices = ({ navigation } : { navigation: any }) => {
   const userContext = useContext(UserContext);
 
   const loadDevices = async () => {
-    console.log(userContext.state.user_id);
     await deviceContext.getDevices(userContext.state.user_id, userContext.state.session_token);
   }
 

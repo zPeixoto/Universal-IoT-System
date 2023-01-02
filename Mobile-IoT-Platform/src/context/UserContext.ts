@@ -107,7 +107,6 @@ const signin = (dispatch: any) =>
 			{ email, password },
 			{ headers: { 'Content-Type': 'application/json' } },
 		);
-    console.log(response.data.refreshUserToken)
 
     await AsyncStorage.setItem('user_id', response.data.user.id);
     await AsyncStorage.setItem('user_name', response.data.user.name);
@@ -120,6 +119,7 @@ const signin = (dispatch: any) =>
                 avatar_url: response.data.user.avatar_url, session_token: response.data.userToken, refresh_token: response.data.refreshUserToken });
 
 	} catch (err) {
+    console.log(err.response.data);
 		dispatch({ type: 'add_error', payload: 'Something went wrong with sign in' });
 	}
 };

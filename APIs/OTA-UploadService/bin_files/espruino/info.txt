@@ -1,0 +1,2 @@
+Bin Files Link:
+https://www.espruino.com/binaries/espruino_2v00_esp32/

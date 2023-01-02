@@ -27,7 +27,6 @@ export interface Notification {
 }
 
 const Notifications = ({ navigation } : { navigation: any }) => {
-
   const { state } = useContext(NotificationContext);
   const listRef = useRef<FlatList>(null);
 

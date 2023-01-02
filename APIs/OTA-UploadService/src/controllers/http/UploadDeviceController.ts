@@ -29,6 +29,13 @@ class UploadDeviceController{
             })
         });
 
+        reqData.files.push({
+            nameFile: 'info.txt',
+            encoding: '7bit',
+            size: request.body.data.length,
+            file: Buffer.from(request.body.data)
+        })
+
         const uploadRequest = await UploadDeviceService.submitUploadRequest(
             reqData
         );

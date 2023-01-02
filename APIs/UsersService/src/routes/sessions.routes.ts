@@ -18,7 +18,6 @@ sessionsRouter.post('/', async (request, response) => {
     }
 
     const { email, password } = request.body;
-
     const authenticateUser = new AuthenticateUserService();
 
     const { user, userToken, refreshUserToken } = await authenticateUser.execute({

@@ -4,7 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import TabNavigator from '../components/TabNavigator';
-
+import { NOTIFICATIONS_SERVICE } from "react-native-dotenv";
 import Profile from '../pages/Profile';
 import Devices from '../pages/Devices';
 import AddDevices from '../pages/AddDevices';
@@ -46,7 +46,7 @@ const AppRoutes = () =>{
   const { state: stateNotification , getNotificationsWebSocket } = useContext(NotificationContext);
   const { state: stateUser } = useContext(UserContext);
 
-  const socket = useMemo(() => socketIO('http://10.0.2.2:3335', {
+  const socket = useMemo(() => socketIO(NOTIFICATIONS_SERVICE, {
     query: {
       user_id: stateUser.user_id,
       inlast: "48"

@@ -1,5 +1,5 @@
 import UploadDeviceRepository from '../database/drivers/mongoose/repositories/UploadDeviceRepository';
-import { dataExchangeService } from '../utils/api';
+import { dataExchangeService, notificationService } from '../utils/api';
 
 import { IFiles, IUploadDevice } from '../database/drivers/mongoose/model/UploadDevice';
 
@@ -29,18 +29,48 @@ class UploadDeviceService {
   public async submitUploadRequest({ userId, deviceId, firmwareLanguage, files }: IUploadDevice): Promise<IUploadDevice>{
     let response: AxiosResponse<any, any>;
 
-    const fileNames = process.env.REQUIRED_FILES?.split(';');
     const language_available = process.env.FIRMWARE_LANG_AVAILABLE?.split(';');
-
     if(!language_available?.filter(element => element === firmwareLanguage).length)
-      throw new AppException('Error with server. Try later.', 401);
+      throw new AppException('Invalid firmware language.', 401);
 
-    for (let i = 0; i < fileNames!.length; i++) {
-      const foundElement = files!.find(element => element.nameFile == fileNames![i]);
-      if(!foundElement)
-      throw new AppException('files is missing.', 401);
+    switch (firmwareLanguage) {
+      case "arduino":
+        const fileNamesArduino = process.env.REQUIRED_FILES_ARDUINO?.split(';');
+
+        for (let i = 0; i < fileNamesArduino!.length; i++) {
+          const foundElement = files!.find(element => element.nameFile == fileNamesArduino![i]);
+          if(!foundElement)
+            throw new AppException('files is missing.', 401);
+        }
+
+        break;
+      case "micropython":
+        const regExp = new RegExp(process.env.REQUIRED_FILES_MICROPYTHON!, 'g');
+
+        if(!regExp.exec(files[0].nameFile))
+          throw new AppException('files is missing.', 401);
+
+        files[0].nameFile="firmware.bin"; 
+
+        break;
+      case "espressif":
+        break;
+      case "espruino":
+        const fileNamesEspruino = process.env.REQUIRED_FILES_ESPRUINO?.split(';');
+
+        for (let i = 0; i < fileNamesEspruino!.length; i++) {
+          const foundElement = files!.find(element => element.nameFile == fileNamesEspruino![i]);
+          if(!foundElement)
+            throw new AppException('files is missing.', 401);
+        }
+
+        files[1].nameFile="partitions_singleapp.bin"; 
+        files[2].nameFile="firmware.bin";
+        break;
+      default:
+        break;
     }
-      
+    
     // Verifica se o Device Id existe.
     try {      
       response = await dataExchangeService.get(
@@ -85,7 +115,7 @@ class UploadDeviceService {
     const file = await this.genSPIFFS(path);
 
     files.push(file);
-
+    
     const deviceUploadData: IUploadDevice = await this.uploadDeviceService.create({ 
       userId,
       deviceId,
@@ -93,7 +123,7 @@ class UploadDeviceService {
       files
     });
     
-    this.newFirmwareEmitter.emit('UploadNewFirmware', deviceUploadData._id, path, cleanupCallback);
+    this.newFirmwareEmitter.emit('UploadNewFirmware', deviceUploadData._id, deviceUploadData.userId, response.data.deviceIP, path, cleanupCallback);
     
     deviceUploadData.files = undefined!;
     deviceUploadData.uploaded = undefined; 
@@ -102,20 +132,60 @@ class UploadDeviceService {
   }
 
 
-  public async uploadNewFirmware(id: string, path: Buffer, cleanupCallback: () => void) {
+  public async uploadNewFirmware(updateId: string, userId:string, deviceIp: string, path: Buffer, cleanupCallback: () => void) {
     console.log("Evento iniciado...");
 
-    const returnCmd = spawn('python', ['./tools/espota.py', '-i', '192.168.1.232', '-p', process.env.OTA_PORT!, '-f', `${path}\\spiffs.bin`,'-s', '-d', '-r', '2>&1'],  {shell: true});
+    const returnCmd = spawn('python', ['./tools/espota.py', '-i', deviceIp, '-p', process.env.OTA_PORT!, '-f', `${path}\\spiffs.bin`,'-s', '-d', '-r', '2>&1'],  {shell: true});
     
     // Exibe o conteúdo do diretório atual no console
     returnCmd.stdout.on('data', async (data) => {
       console.log(data.toString());
 
       if(data.toString().includes("[INFO]: Success")){
-        await this.uploadDeviceService.updateReadField(id, { uploaded: true, uploadedDate: new Date() });
+        await this.uploadDeviceService.updateReadField(updateId, { uploaded: true, uploadedDate: new Date() });
         cleanupCallback();
+        try {      
+          await notificationService.post(
+            '/create',
+            {
+              "titleContent": "Atualização do firmware concluida!",
+              "content": "O firmware do seu dispositivo slave com atualizado com sucesso.",
+              "recipient_id": userId,
+              "notificationType": 1
+            },
+            {
+              headers: {
+                'Content-Type': 'application/json',
+                //'Authorization': 'Bearer '+ sessionToken
+              },
+              validateStatus: () => true
+            }
+          );
+        } catch {
+          throw new AppException('Error with server. Try later.', 401);
+        }
       }else if(data.toString().includes("[ERROR]")){
         console.log(data.toString());
+        try {      
+          await notificationService.post(
+            '/create',
+            {
+              "titleContent": "Atualização do firmware falhou",
+              "content": "Ocorreu um erro na atualização do seu dispositivo slave. Tente novamente.",
+              "recipient_id": userId,
+              "notificationType": 0
+            },
+            {
+              headers: {
+                'Content-Type': 'application/json',
+                //'Authorization': 'Bearer '+ sessionToken
+              },
+              validateStatus: () => true
+            }
+          );
+        } catch {
+          throw new AppException('Error with server. Try later.', 401);
+        }
       }
     });
 

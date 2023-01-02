@@ -45,6 +45,7 @@ StaticJsonDocument<1024> packageCoAP_doc;
 StaticJsonDocument<1024> packageHTTP_doc;
 StaticJsonDocument<1024> packageSerial_doc;
 StaticJsonDocument<4096> spiffs0_doc;
+StaticJsonDocument<1024> info_doc;
 
 byte function = 0;
 // 1º Byte menos significativo -> 0: Dispositivo sem conexão efetuada com o servidor CoAP 
@@ -484,6 +485,24 @@ void listDir(fs::FS &fs, const char * dirname, uint8_t levels) {
   }
 }
 
+enum FirmwareLanguage {
+  arduino,
+  micropython,
+  espruino
+};
+
+FirmwareLanguage firmwareLanguageFromString(const char* str) {
+  if (strcmp(str, "arduino") == 0) {
+    return arduino;
+  } else if (strcmp(str, "micropython") == 0) {
+    return micropython;
+  } else if (strcmp(str, "espruino") == 0) {
+    return espruino;
+  } else {
+    return FirmwareLanguage(-1);
+  }
+}
+
 void flashMemory(){
   if(!SPIFFS1.begin(true, "/spiffs1", 10U, "spiffs1")){
     handle_unexpected_events(2);
@@ -494,6 +513,9 @@ void flashMemory(){
   digitalWrite(UPLOAD_ENABLE, HIGH);
   delay(10);
 
+  readSpiffsData(SPIFFS1, "/info.txt", info_doc);
+  
+
   if (flash_detected()) {
     Serial.println("\nEnabling target");
     delay(1000);
@@ -503,16 +525,39 @@ void flashMemory(){
 
     Serial.println("\nFlash programming started. DO NOT REMOVE THE TARGET!");
     delay(1000);
-    
-    flash_binary("/bootloader.bin", 0x1000);
-    Serial.printf("\nBootloader written in %u ms", millis() - start_time);
 
-    start_time = millis();
-    flash_binary("/partitions_singleapp.bin", 0x8000);
-    Serial.printf("\nPartitions written in %u ms", millis() - start_time);
+    switch(firmwareLanguageFromString(info_doc["firmwareLanguage"].as<const char*>())){
+      case arduino:
+        flash_binary("/bootloader.bin", 0x1000);
+        Serial.printf("\nBootloader written in %u ms", millis() - start_time);
 
-    start_time = millis();
-    flash_binary("/firmware.bin", 0x10000);
+        start_time = millis();
+        flash_binary("/partitions_singleapp.bin", 0x8000);
+        Serial.printf("\nPartitions written in %u ms", millis() - start_time);
+
+        start_time = millis();
+        flash_binary("/firmware.bin", 0x10000);
+        break;
+      case micropython:
+        flash_binary("/firmware.bin", 0x1000);
+        Serial.printf("\nBootloader written in %u ms", millis() - start_time);
+        break;
+      case espruino:
+        flash_binary("/bootloader.bin", 0x1000);
+        Serial.printf("\nBootloader written in %u ms", millis() - start_time);
+
+        start_time = millis();
+        flash_binary("/partitions_singleapp.bin", 0x8000);
+        Serial.printf("\nPartitions written in %u ms", millis() - start_time);
+
+        start_time = millis();
+        flash_binary("/firmware.bin", 0x10000);
+        break;
+      default:
+        Serial.println("Linguagem Inválida");
+        break;
+    }
+
     Serial.printf("\nFirmware written in %u ms", millis() - start_time);
 
     Serial.printf("\n Total time: %u ms", millis() - total_time);
@@ -532,7 +577,7 @@ void callback_response(CoapPacket &packet, IPAddress ip, int port){
   //Serial.println("[Coap Response got]");
   
   char p[packet.payloadlen + 1];
-  memcpy(p, packet.payload, packet.payloadlen);
+  memcpy(p, packet.payload, packet.payloadlen); 
   p[packet.payloadlen] = NULL;
   Serial.println(p);
 
@@ -581,12 +626,6 @@ void callback_serverObserver(CoapPacket &packet, IPAddress ip, int port) {
     war=0x01;
     return;
   }
-
-  // if(packageCoAP_doc["url"] == "newsession" && packet.code == 69){
-    
-  // }else if(packageCoAP_doc["url"] == "stopsession" && packet.code == 69){
-    
-  // }
   
   coap.sendResponse(ip, port, packet.messageid, NULL, 0, COAP_EMPTY_MESSAGE, COAP_NONE, NULL, 0);
 }
@@ -808,8 +847,15 @@ void setup() {
     handle_unexpected_events(2);
   }
   
+  Serial.print("Tamanho total da partição SPIFFS0: ");
   Serial.println(SPIFFS0.totalBytes());
+  Serial.print("Tamanho total da partição SPIFFS1: ");
   Serial.println(SPIFFS1.totalBytes());
+  
+  Serial.print("Espaço usado na partição SPIFFS0: ");
+  Serial.println(SPIFFS0.usedBytes());
+  Serial.print("Espaço usado na partição SPIFFS1: ");
+  Serial.println(SPIFFS1.usedBytes());
 
   Serial.println("Arquivos na Partição: SPIFFS 0");
   listDir(SPIFFS0, "/", 0);
@@ -870,7 +916,7 @@ void setup() {
   // Inicia o serial2 no fim do setup para o serial buffer não encher.
   Serial2.setRxBufferSize(SERIAL_SIZE_RX); // Tem que ser declarado antes do Serial2.begin
   Serial2.setTxBufferSize(SERIAL_SIZE_TX);
-  Serial2.begin(2000000, SERIAL_8N1, RXD2, TXD2);
+  Serial2.begin(500000, SERIAL_8N1, RXD2, TXD2); // Caso o baud seja maior que 500000, o esp master entrará num loop infinito sempre que o esp slave receber o firmware do espruino.
 }
 
 void loop() {
