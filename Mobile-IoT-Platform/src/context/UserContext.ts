@@ -171,7 +171,7 @@ const updateAvatar = (dispatch: any) => async ({ image, sessionToken }: { image:
   }
 
   const data = new FormData()
-
+  console.log(image);
   data.append('avatar', {
     type: image.mime,
     name: nameImage,

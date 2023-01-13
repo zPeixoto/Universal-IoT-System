@@ -1,12 +1,16 @@
-import React, { useReducer } from 'react';
+import React, { useReducer, Dispatch } from 'react';
 
-export default (reducer: any, actions: any, defaultValue: any) => {
+interface Action {
+  [key: string]: (dispatch: Dispatch<any>) => any;
+}
+
+export default (reducer: any, actions: Action, defaultValue: any) => {
   const Context = React.createContext({});
 
   const Provider = ({ children }: { children: React.ReactNode }) => {
     const [state, dispatch] = useReducer(reducer, defaultValue);
 
-    const boundActions = {};
+    const boundActions: Action  = {};
 
     for (const key in actions) {
       boundActions[key] = actions[key](dispatch);

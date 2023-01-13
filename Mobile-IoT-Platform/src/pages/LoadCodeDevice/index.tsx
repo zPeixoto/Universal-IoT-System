@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react';
 
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { PermissionsAndroid, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { Context as UserContext } from '../../context/UserContext';
 import { Context as DeviceContext } from '../../context/DeviceContext';
@@ -9,10 +9,14 @@ import FeatherIcon from 'react-native-vector-icons/Feather';
 
 import Loading from '../../pages/Loading';
 
+import { OTA_UploadService } from '../../services/api';
+
 import arduinoImg from '../../assets/programsImg/arduino.png';
 import microPythonImg from '../../assets/programsImg/micropython.png';
 import espruinoImg from '../../assets/programsImg/espruino.png';
 import espressifImg from '../../assets/programsImg/espressif.png';
+
+import RNFS from 'react-native-fs';
 
 import {
   Container,
@@ -28,6 +32,7 @@ import {
 
 import { Dropdown } from 'react-native-element-dropdown';
 
+
 const LoadCodeDevice = (props: any) => {
   const userContext = useContext(UserContext);
   const deviceContext = useContext(DeviceContext);
@@ -36,7 +41,7 @@ const LoadCodeDevice = (props: any) => {
   const [ deviceSelected, setDevice ] = useState('');
   const [ dropDownStatus, dropDownStatusStatus] = useState(false);
   const [ optionsStatus, setoptionsStatus] = useState(false);
-  const [ index, setIndex ] = useState(0);
+  const [ index, setIndex ] = useState(Object);
   const [ loading, setLoading ] = useState(false);
 
   const loadDevices = async () => {
@@ -79,13 +84,15 @@ const LoadCodeDevice = (props: any) => {
         <ProgramContainer dropDownStatus={!dropDownStatus}>
           <ProgramButton disabled={!dropDownStatus || optionsStatus} onPress={() => {
             setoptionsStatus(true);
-            setIndex(program.id);
+            setIndex(program);
           }}>
             {
-              index == program.id ?
+              index.id == program.id ?
                 loading == true ?
                 <View style={{flex: 1, margin: 28}}>
-                  <Loading text="Aguarde..."/>
+                  <Loading text="Aguarde...">
+                    { uploadDevice(index, userContext.state.user_id, deviceSelected) }
+                  </Loading>
                 </View>
                  :
                 <View style={{opacity: 1}}>
@@ -153,17 +160,20 @@ const programsList = [
   {
     id: 1,
     name: "Arduino",
-    image: arduinoImg
+    image: arduinoImg,
+    dir_binFiles: "arduino/Ola Arduino"
   },
   {
     id: 2,
     name: "Micropython",
-    image: microPythonImg
+    image: microPythonImg,
+    dir_binFiles: "micropython"
   },
   {
     id: 3,
     name: "Espruino",
-    image: espruinoImg
+    image: espruinoImg,
+    dir_binFiles: "espruino/2v16"
   },
   {
     id: 4,
@@ -172,3 +182,82 @@ const programsList = [
   }
 ]
 
+const uploadDevice = async (program: any, userId: string, deviceId: string) => {
+  const dirExist = await RNFS.exists(`${RNFS.ExternalDirectoryPath}/${program.dir_binFiles}`);
+
+  if(!dirExist){
+    await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+      {
+        title: 'Permission',
+        message: 'MyApp needs to access storage.',
+        buttonNegative: 'DENY',
+        buttonPositive: 'ALLOW',
+      },
+    ).then(async (granted) => {
+      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+        RNFS.mkdir(`${RNFS.ExternalDirectoryPath}/${program.dir_binFiles}`);
+      }
+    });
+  }
+
+  const dirAssets = await RNFS.readDirAssets(program.dir_binFiles);
+
+  if(!dirAssets.length){
+    return; // ERRO INTERNO
+  }else{
+    await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+      {
+        title: 'Permission',
+        message: 'MyApp needs to access storage.',
+        buttonNegative: 'DENY',
+        buttonPositive: 'ALLOW',
+      },
+    ).then(async (granted) => {
+      if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+        for (const asset of dirAssets) {
+          if(!await RNFS.exists(`${RNFS.ExternalDirectoryPath}/${program.dir_binFiles}/${asset.name}`)){
+            await RNFS.copyFileAssets(asset.path, RNFS.ExternalDirectoryPath + "/" + program.dir_binFiles + "/" + asset.name);
+          }
+        }
+      }
+    });
+  }
+
+  let formData = new FormData();
+
+  const data = JSON.stringify({
+    userId,
+    deviceId,
+    "firmwareLanguage": program.name.toLowerCase()
+  });
+
+  // const blob = new Blob([data], {type: 'application/json', lastModified: Date.now()});
+  for (const asset of dirAssets) {
+    formData.append('file', {
+      uri: `file://${RNFS.ExternalDirectoryPath}/${asset.path}`,
+      name: asset.name,
+      type: "application/octet-stream"
+    });
+    console.log(asset)
+  }
+
+
+
+  formData.append('data', data);
+
+  try {
+    const response = await OTA_UploadService.post('/upload/device', formData,
+			{
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        },
+      },
+    );
+    console.log(response)
+  } catch (error) {
+    console.log(error);
+    console.log(error.response.data);
+  }
+}

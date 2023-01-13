@@ -43,6 +43,12 @@ class UploadDeviceService {
             throw new AppException('files is missing.', 401);
         }
 
+        files.sort((a, b) => a.size - b.size);
+        
+        files[1].nameFile="partitions_singleapp.bin"; 
+        files[2].nameFile="bootloader.bin"; 
+        files[3].nameFile="firmware.bin";
+        // console.log(files);
         break;
       case "micropython":
         const regExp = new RegExp(process.env.REQUIRED_FILES_MICROPYTHON!, 'g');
@@ -51,7 +57,6 @@ class UploadDeviceService {
           throw new AppException('files is missing.', 401);
 
         files[0].nameFile="firmware.bin"; 
-
         break;
       case "espressif":
         break;
@@ -63,9 +68,12 @@ class UploadDeviceService {
           if(!foundElement)
             throw new AppException('files is missing.', 401);
         }
-
+        
+        files.sort((a, b) => a.size - b.size);
+        
         files[1].nameFile="partitions_singleapp.bin"; 
-        files[2].nameFile="firmware.bin";
+        files[2].nameFile="bootloader.bin"; 
+        files[3].nameFile="firmware.bin";
         break;
       default:
         break;

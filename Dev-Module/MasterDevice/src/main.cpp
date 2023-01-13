@@ -515,7 +515,6 @@ void flashMemory(){
 
   readSpiffsData(SPIFFS1, "/info.txt", info_doc);
   
-
   if (flash_detected()) {
     Serial.println("\nEnabling target");
     delay(1000);
@@ -916,7 +915,9 @@ void setup() {
   // Inicia o serial2 no fim do setup para o serial buffer não encher.
   Serial2.setRxBufferSize(SERIAL_SIZE_RX); // Tem que ser declarado antes do Serial2.begin
   Serial2.setTxBufferSize(SERIAL_SIZE_TX);
-  Serial2.begin(500000, SERIAL_8N1, RXD2, TXD2); // Caso o baud seja maior que 500000, o esp master entrará num loop infinito sempre que o esp slave receber o firmware do espruino.
+  Serial2.begin(115200, SERIAL_8N1, RXD2, TXD2); 
+  // Caso o baud seja maior que 500000, o esp master entrará num loop infinito sempre que o esp slave receber o firmware do espruino.
+  // Caso o baud seja maior que 115200, o esp master não irá conseguir fazer update ao esp slave (só no caso do firmware do esp slave ser o binário do espruino)
 }
 
 void loop() {

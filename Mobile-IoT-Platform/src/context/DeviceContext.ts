@@ -26,7 +26,7 @@ const getDevices = (dispatch: any) => async (userId: string, sessionToken: strin
         }
       },
 		);
-    console.log(response);
+    //console.log(response);
     dispatch({ type: 'allDevices', devices: response.data});
 	} catch (err) {
     //console.log(err.response.data);
