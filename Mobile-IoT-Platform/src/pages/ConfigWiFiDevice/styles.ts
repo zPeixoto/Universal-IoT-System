@@ -10,5 +10,4 @@ export const Container = styled.View`
 
 export const Icon = styled(FeatherIcon)`
   margin-bottom: 16px;
-  color: red;
 `;

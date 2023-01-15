@@ -1,0 +1,2607 @@
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x00ffffffmanufacturer_id: 0xff
+device_id: 0xffff
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 229376 bytes at 0x00010000 in 20.2 seconds (90.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.0 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.0 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00400000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.0 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00400000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00500000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.0 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00400000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00500000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+set STOP FLG: Truecom closed
+set state: ESP_DL_STOP
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.0 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00040000 in 18.9 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00400000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.6 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00500000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+set STOP FLG: Truecom closed
+set state: ESP_DL_STOP
+set STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.1 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00450000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00000000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00000000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.5 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00410000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00000000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.5 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00410000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00000000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.5 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00410000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.6 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.4 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 262144 bytes at 0x00000000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (90.0 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 212992 bytes at 0x00000000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.5 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.5 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.8 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00410000 in 19.0 seconds (89.7 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.6 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (90.8 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.4 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: Trueset STOP FLG: Trueset STOP FLG: Trueset STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa41556a0L
+mac h: 0xd630ae
+crc_cal: 214
+crc_read: 214
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 2.9 seconds (89.7 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 1.4 seconds (91.4 kbit/s)...Hash of data verified.Wrote 262144 bytes at 0x00010000 in 23.3 seconds (89.9 kbit/s)...Hash of data verified.Wrote 212992 bytes at 0x00401000 in 19.0 seconds (89.8 kbit/s)...Hash of data verified.
+Leaving...com closed

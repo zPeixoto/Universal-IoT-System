@@ -65,6 +65,7 @@ char package[1024];
 HTTPClient http;
 
 unsigned long previousTime;
+unsigned long previousTimeinLoop;
 boolean stringComplete = false;
 
 unsigned char flash_wait_for_write = 0;
@@ -130,7 +131,7 @@ void infoHandler(char* infoText, unsigned short int firstDelay, unsigned short i
 
   // unsigned short int  -> 0 to 65,535 (2 bytes)
   while(1){ 
-    if(digitalRead(14) == 1){
+    if(digitalRead(RESET_BUTTON) == 1){
       digitalWrite(WARNING_LED, 1);
       delay(firstDelay);
       digitalWrite(WARNING_LED, 0);
@@ -229,14 +230,13 @@ bool begin_WIFI_MODE_STA(const char *ssid, const char *password){
   previousTime = millis();
   while (WiFi.status() != WL_CONNECTED) {
     Serial.print(F("."));
-    if(previousTime + 10000 < millis()){ // Se o tempo de espera for de 20s, o programa não envia a resposta HTTP ao cliente.
+    if(millis() >= previousTime + 10000){ // Se o tempo de espera for de 10s, o programa não envia a resposta HTTP ao cliente.
       Serial.println(F("WiFi not connected"));
       //WiFi.disconnect();
-      //vTaskDelay(100 / portTICK_PERIOD_MS);
       return false;
     }
     vTaskDelay(100 / portTICK_PERIOD_MS);
-    esp_task_wdt_reset();
+    esp_task_wdt_reset(); // Sem esta função é disparado o erro: task_wdt: Task watchdog got triggered. The following tasks did not reset the watchdog 
   }
 
   Serial.println(F(""));
@@ -488,6 +488,7 @@ void listDir(fs::FS &fs, const char * dirname, uint8_t levels) {
 enum FirmwareLanguage {
   arduino,
   micropython,
+  espressif,
   espruino
 };
 
@@ -497,6 +498,8 @@ FirmwareLanguage firmwareLanguageFromString(const char* str) {
   } else if (strcmp(str, "micropython") == 0) {
     return micropython;
   } else if (strcmp(str, "espruino") == 0) {
+    return espruino;
+  } else if (strcmp(str, "espressif") == 0) {
     return espruino;
   } else {
     return FirmwareLanguage(-1);
@@ -724,10 +727,10 @@ void handleBody_connection(AsyncWebServerRequest *request, uint8_t *data, size_t
       esp_task_wdt_reset(); // prevent wdt to kill the process
     }
 
-    request->send(201, "application/json", "{\"message\":\"Dispositivo registado no sua conta com sucesso!\"}");
+    request->send(201, "application/json", "{\"message\":\"Dispositivo registado na sua conta com sucesso!\"}");
     Serial.println("Successful connection with wifi network and CoAP server");
   }else{
-    request->send(500, "application/json", "{\"message\":\"Não foi possivel conectar com a rede WiFi. Para configurar uma nova rede, faça o reset ao dispositivo.\"}");
+    request->send(400, "application/json", "{\"message\":\"Não foi possivel conectar com a rede WiFi. Para configurar uma nova rede, faça o reset ao dispositivo.\"}");
     Serial.println("[WIFI CON Failed] Connection not successful. Unable to connect to the wifi network.");
   }
 }
@@ -940,15 +943,15 @@ void loop() {
   //   inputSerial[0] = '\0';
   //   stringComplete = false;
   // }
-
-  // TEM QUE SER ASSINCRONO
-  // if(digitalRead(14) == 1){
-  //   if(millis() >= previousTime + 5000){
-  //     resetMode(spiffs0_doc);
-  //   }
-  // }
-
-  // previousTime = millis();
   
+  previousTimeinLoop = millis();
+
+  while(digitalRead(RESET_BUTTON) == 1){
+    if(millis() >= previousTimeinLoop + 5000){
+      resetMode(spiffs0_doc);
+    }
+    delay(10);
+  }
+
   delay(50);
 }

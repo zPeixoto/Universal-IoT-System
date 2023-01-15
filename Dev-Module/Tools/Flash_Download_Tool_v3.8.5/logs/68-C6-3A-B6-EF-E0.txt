@@ -1,0 +1,2436 @@
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: 380a0a31
+0x3ff00054: 02002605
+0x3ff00058: ac00b000
+0x3ff0005c: 00dc4f22
+check_err_0: 0bcheck_err_1: 00check_err_2: 01check_err_3: 02check_err_4: 0bbit[1:0] error====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 172
+target crc val: 172
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 10
+target crc val: 10
+=========================
+efuse warning found...
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:380A0A31
+    REG1:02002605
+    REG2:ac00b000
+    REG3:00DC4F22
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE VAL ERROR...
+EFUSE CRC WARNING...
+set state: ESP_DL_EFUSE_ERROR
+get mac res: 0
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.9 seconds (572.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (814.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.9 seconds (572.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (814.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 6.1 seconds (561.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.9 seconds (572.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (814.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 6.1 seconds (561.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.9 seconds (572.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (814.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 6.1 seconds (561.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.9 seconds (572.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (814.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 6.1 seconds (561.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.9 seconds (572.9 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (814.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 6.1 seconds (561.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x0007e000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fb000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.
+Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+com closed
+set STOP FLG: True CONNECT BAUD: 115200
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+0x3ff00050: e0790000
+0x3ff00054: 0200b6ef
+0x3ff00058: 0d00b000
+0x3ff0005c: 0068c63a
+check_err_0: 0bcheck_err_1: 00check_err_2: 00check_err_3: 02check_err_4: 0b====================
+EFUSE NORMAL MODE
+====================
+=========================
+CRC IN MODE 1: 
+crc_calc_res: 13
+target crc val: 13
+=========================
+=========================
+CRC IN MODE 1:
+crc_calc_res: 121
+target crc val: 121
+=========================
+==================
+EFUSE LOG:
+======================
+    EFUSE LOG:
+    ---------------
+    REG0:E0790000
+    REG1:0200B6EF
+    REG2:0d00b000
+    REG3:0068C63A
+    ----------------
+    ====================
+                                   EFUSE NORMAL MODE
+                                   ====================
+EFUSE CHECK PASS...48bit mac
+-----------------------
+ 68 c6 3a b6 ef e0CUSTOM_ID: 00 D0 00 00 00 07 90 00 
+MAC AP : 6A-C6-3A-B6-EF-E0
+MAC STA: 68-C6-3A-B6-EF-E0
+get mac res: 1
+get flash id : 0x0014400emanufacturer_id: 0xe
+device_id: 0x4014
+SET FLASH PARAMS
+Wrote 16384 bytes at 0x00000000 in 0.2 seconds (824.4 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00001000 in 5.8 seconds (587.2 kbit/s)...Hash of data verified.Wrote 425984 bytes at 0x00081000 in 5.8 seconds (592.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fc000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x000fe000 in 0.2 seconds (819.2 kbit/s)...Hash of data verified.
+Leaving...com closed

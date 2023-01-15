@@ -5,9 +5,9 @@ import Button from '../../components/Button';
 
 import { Image, StyleSheet, Text, View, PermissionsAndroid } from 'react-native';
 
-import Loading from '../../pages/Loading';
-
 import wifiLogo from '../../assets/wifiLogo.png';
+
+import Loading from '../Loading';
 
 import { Dropdown } from 'react-native-element-dropdown';
 
@@ -18,17 +18,23 @@ import { deviceIP } from '../../services/devices';
 
 import { RefreshAssociationToken } from '../../utils/refreshTokenUtils';
 
+import { AxiosError } from 'axios';
+
 import {
   Container,
   Icon
 } from './styles';
 
 
-const ConfigWiFiDevice = (props: any) => {
+interface ConfigWiFiDeviceProps {
+  navigation: any;
+}
+
+const ConfigWiFiDevice: React.FC<ConfigWiFiDeviceProps> = (props) => {
   const [ isLoading, setIsLoading ] = useState(false);
   const [ title, setTitle ] = useState('');
   const [ hasButton, setHasButton ] = useState(false);
-  const [ wichIcon, setWichIcon ] = useState('');
+  const [ wichIcon, setWhichIcon ] = useState<string[]>([]);
 
   const [ ssid, setSSID ] = useState('');
   const [ password, setPassword ] = useState('');
@@ -37,22 +43,37 @@ const ConfigWiFiDevice = (props: any) => {
 
   const userContext = useContext(UserContext);
 
+  const setStatus = (icon: [string, string], message: string, timeout: number) => {
+    setWhichIcon(icon);
+    setTitle(message);
+
+    setTimeout(() => {
+      setHasButton(true);
+    }, timeout);
+  }
+
+  useEffect(() => {
+    if(isLoading) {
+      props.navigation.setOptions({ headerShown: false });
+    }
+  }, [isLoading]);
+
+
   if(isLoading){
     return(
       <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', margin: 18}}>
-        { wichIcon ?
+        { wichIcon.length !== 0 ?
           <>
-            <Icon size={40} name={wichIcon}/>
+            <Icon size={40} name={wichIcon[0]} style={{color: wichIcon[1]}}/>
             <Text style={{textAlign: 'center', fontSize: 15, lineHeight: 20}}>{title}</Text>
-            { hasButton === true ? <Button text={"Voltar"} style={{width: 200, marginTop: 70}} onPress={() => { props.navigation.navigate("Devices") }}/> : null }
+            { hasButton === true ? <Button text={"Voltar"} style={{width: 200, marginTop: 60}} onPress={() => { props.navigation.navigate("Devices") }}/> : null }
           </>
           :
           <>
             <Loading text={title}/>
-            { hasButton === true ? <Button text={"Voltar"} style={{width: 200, marginTop: 70}} onPress={() => { props.navigation.navigate("Devices") }}/> : null }
+            { hasButton === true ? <Button text={"Voltar"} style={{width: 200, marginTop: 60}} onPress={() => { props.navigation.navigate("Devices") }}/> : null }
           </>
         }
-
       </View>
     )
   }
@@ -61,8 +82,10 @@ const ConfigWiFiDevice = (props: any) => {
 
   const ConnectToNetwork = async (ssid_device: string) => {
     try {
-      const response = await RefreshAssociationToken(userContext.state.refresh_token.id);
-      await userContext.setNewTokens(response.data);
+      //const response = await RefreshAssociationToken(userContext.state.refresh_token.id);
+      //await userContext.setNewTokens(response.data);
+
+      setTitle("A conectar-se ao dispositivo...");
 
       await PermissionsAndroid.request(
         PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
@@ -75,22 +98,24 @@ const ConfigWiFiDevice = (props: any) => {
           buttonPositive: 'ALLOW',
         }
         ).then(async (granted) => {
-        //   //const network = await WifiManager.isRemoveWifiNetwork(ssid);
-          console.log(ssid_device)
           if(granted === PermissionsAndroid.RESULTS.GRANTED){
             let seconds = 0;
             try {
               await WifiManager.connectToProtectedSSID(ssid_device, "", false);
             } catch (error) {
-              throw "A conexão com o AP falhou. Esqueça a rede " + ssid_device + " nas definições do sue te repita o processo.";
+              setStatus(
+                ['x-circle', 'red'],
+                "A conexão com o AP falhou. Esqueça a rede " + ssid_device + " nas definições do seu telemóvel e repita o processo.",
+                2000
+              );
             }
 
-            //Verificar se está conectado
-            while(!(await WifiManager.connectionStatus())){
+            // Verificar se está conectado
+            while(!(await WifiManager.getCurrentWifiSSID() === ssid_device && await WifiManager.connectionStatus())){
               await delay(1000);
               seconds++;
-              if(seconds == 20)
-                throw null;
+              if(seconds == 20) throw null;
+              console.log(seconds)
             }
 
             setTitle("A configurar o dispositivo...");
@@ -106,39 +131,50 @@ const ConfigWiFiDevice = (props: any) => {
                 {
                   headers: {
                     'Content-Type': 'application/json'
-                  }
+                  },
+                  timeout: 5000
                 },
               );
 
-              if(response.status == 201){
-                setWichIcon('checkcircleo')
-                setTitle(response.data.message);
-                setTimeout(function () {
-                  setHasButton(true);
-                }, 3000);
+              // Caso o dispositivo responda com sucesso na conexão, é então exibido no ecrã a mensagem abaixo.
+              setStatus(
+                ['check-circle', 'green'],
+                response.data.message,
+                2000
+              )
+            }catch(error){ // Caso o dispositivo não responda, é exibido no ecrã a mensagem abaixo.
+              const err = error as AxiosError<string>;
+              console.log(err.response?.data);
+              if(err.response?.status === 400){
+                setStatus(
+                  ['x-circle', 'red'],
+                  err.response?.data.message,
+                  2000
+                );
+              }else{
+                setStatus(
+                  ['x-circle', 'red'],
+                  "O dispositivo não responde. Por favor, verifique se o dispositivo está a funcionar corretamente.",
+                  2000
+                );
               }
-            }catch(err){
-              throw err.response.data.message
             }
-
-           }else{
-            throw "É necessário fornecer as premissões solicitadas no processo de associação do dispositivo. Tente novamente.";
-           }
-         })
-    } catch (err: any) {
-      setWichIcon('x-circle');
-
-      if(err)
-        setTitle(err);
-      else
-        setTitle("Ocorreu um erro durante o processo de associação do dispositivo. Tente novamente.");
-
-      WifiManager.disconnect();
-      console.log(err);
-
-      setTimeout(function () {
-        setHasButton(true);
-      }, 5000);
+          }else{
+            setStatus(
+              ['x-circle', 'red'],
+              "Permissão de localização não foi concedida. É necessário para conectar-se à rede.",
+              2000
+            );
+          }
+        })
+    }catch (error) { // Exceção é lançada sempre que a conexção com a rede gerada pelo dispositivo falhe.
+      const err = error as AxiosError<string>;
+      console.log(err.response?.data);
+      setStatus(
+        ['x-circle', 'red'],
+        "Ocorreu um erro durante o processo de associação do dispositivo. Tente novamente.",
+        2000
+      );
      }
   }
 
@@ -179,7 +215,6 @@ const ConfigWiFiDevice = (props: any) => {
         onSubmitEditing={()=>{}}
       />
       <Button text="Seguinte" onPress={() => {
-        setTitle("A conectar-se ao dispositivo...");
         setIsLoading(true);
         ConnectToNetwork(props.route.params.deviceSSID_Selected);
       }}/>
@@ -187,7 +222,6 @@ const ConfigWiFiDevice = (props: any) => {
   );
 };
 
-export default ConfigWiFiDevice;
 
 const styles = StyleSheet.create({
   container: {
@@ -219,3 +253,4 @@ const styles = StyleSheet.create({
   },
 });
 
+export default ConfigWiFiDevice;
