@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { RateLimiterMemory } from 'rate-limiter-flexible';
 
-import AppError from 'errors/AppError';
+import AppError from '@errors/AppError';
 
 const opts = {
   points: 2, // 6 points
@@ -15,6 +15,6 @@ export default async function rateLimite( request: Request, response: Response, 
     await rateLimiter.consume(request.ip);
     return next();
   } catch (error) {
-    throw new AppError('Too many requests', 429);
+    throw new AppError('Too many requests. Wait a few seconds', 429);
   }
 }

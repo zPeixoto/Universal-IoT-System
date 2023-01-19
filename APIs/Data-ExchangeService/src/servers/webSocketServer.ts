@@ -1,12 +1,14 @@
-import { Response, NextFunction }  from 'express';
-import { Server, Socket } from 'socket.io';
-import { ISocketParamsRequest } from '../interfaces';
-import httpServer from 'http';
 import * as coap from "coap";
+import { Server } from 'socket.io';
+import { Response, NextFunction }  from 'express';
+
+import httpServer from 'http';
 import userService from '@services/UserService'
-import { IDeviceData } from '@database/drivers/mongoose/model/DeviceData';
 import ReadDeviceService from '@services/DeviceService';
+import { ISocketParamsRequest } from '@interfaces/index';
 import { listOfObservers } from '@controllers/coap/DeviceController';
+import { IDeviceData } from '@database/drivers/mongoose/model/DeviceData';
+
 class WebSocketServer{
 
   // Propriedades

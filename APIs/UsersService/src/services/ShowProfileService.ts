@@ -2,6 +2,14 @@ import Prisma from '@prisma/client'
 import userRepository from '@database/ORM/prisma/repositories/UserRepository';
 import AppError from '@errors/AppError';
 
+interface IRequest{
+  user_id: string,
+}
+
+interface IResponse {
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
+}
+
 class ShowProfileService{
   private userRepository;
 
@@ -9,14 +17,14 @@ class ShowProfileService{
     this.userRepository = new userRepository();
   }
 
-  public async execute({ user_id } :{ user_id: string }): Promise<Prisma.Users> {
+  public async execute({ user_id }: IRequest): Promise<IResponse> {
     const user = await this.userRepository.filterById(user_id);
 
     if(!user){
-      throw new AppError('User not found');
+      throw new AppError('User not found', 404);
     }
 
-    return user;
+    return { user };
   }
 }
 

@@ -180,7 +180,7 @@ const updateAvatar = (dispatch: any) => async ({ image, sessionToken }: { image:
 
 	try {
 		const response = await userService.patch(
-			'/users/avatar',
+			'/profile/avatar',
 			data,
 			{ headers: { 'Authorization': `Bearer ${sessionToken}` } },
 		);
@@ -230,7 +230,7 @@ const setNewTokens = (dispatch: any) =>
 const getTokenAssociation = (dispatch: any) => async (refreshToken: string) => {
 	try {
 		const response = await userService.post(
-			'/users/refresh_associationtoken',
+			'/token/refresh_associationtoken',
       {
         "refresh_token": refreshToken
       },

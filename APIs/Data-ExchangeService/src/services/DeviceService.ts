@@ -1,14 +1,15 @@
+import { compare, hash } from 'bcryptjs';
+import { verify, JwtPayload } from 'jsonwebtoken';
+import Prisma, { PrismaClient } from '@prisma/client'
+
+import tokenConfig from '@config/tokens';
+import AppExcepiton from '@errors/AppException'
+import TokenProvider from '@utils/TokenProvider';
+import GenerateDeviceToken from './GenerateTokens';
+import WebSocketServer from "@servers/webSocketServer";
+import { IDeviceData } from '@database/drivers/mongoose/model/DeviceData';
 import DeviceRepository from '@database/ORM/prisma/repositories/DeviceRepository';
 import DeviceDataRepository from '@database/drivers/mongoose/repositories/DeviceDataRepository';
-import Prisma, { PrismaClient } from '@prisma/client'
-import AppExcepiton from '@errors/AppException'
-import { verify, JwtPayload } from 'jsonwebtoken';
-import GenerateDeviceToken from './GenerateTokens';
-import { compare, hash } from 'bcryptjs';
-import TokenProvider from '@utils/TokenProvider';
-import tokenConfig from '@config/tokens';
-import { IDeviceData } from '@database/drivers/mongoose/model/DeviceData';
-import WebSocketServer from "@servers/webSocketServer";
 
 interface IDeviceWithoutPassword {
   id: string
@@ -38,7 +39,7 @@ class DeviceService {
       })
       
       if(user === null){
-        throw new AppExcepiton('User ID does not exist', 400);
+        throw new AppExcepiton('User ID does not exist', 404);
       }
     }
 
@@ -63,7 +64,7 @@ class DeviceService {
     const device: IDeviceWithoutPassword | null = await this.deviceRepository.filterDeviceById(id);   
    
     if(device === null)
-      throw new AppExcepiton('Device ID does not exist', 400);
+      throw new AppExcepiton('Device ID does not exist', 404);
 
     delete device.password;
 
@@ -77,19 +78,19 @@ class DeviceService {
     })
     
     if(user === null){
-      throw new AppExcepiton('User ID does not exist', 400);
+      throw new AppExcepiton('User ID does not exist', 404);
     }
     
     const device = await new PrismaClient().devices.findUnique({
       where: { id: deviceId }
     })
-    console.log(device)
+
     if(device === null){
-      throw new AppExcepiton('Device ID does not exist', 400);
+      throw new AppExcepiton('Device ID does not exist', 404);
     }
 
     if(device.userId === null){
-      throw new AppExcepiton('Device is already unlinked', 400);
+      throw new AppExcepiton('Device is already unlinked', 409);
     }
     
     await this.deviceRepository.updateDeviceField("id", deviceId, "userId", null);  
@@ -103,7 +104,7 @@ class DeviceService {
     })
     
     if(user === null){
-      throw new AppExcepiton('User ID does not exist', 400);
+      throw new AppExcepiton('User ID does not exist', 404);
     }
 
     const device = await new PrismaClient().devices.findUnique({
@@ -111,11 +112,11 @@ class DeviceService {
     })
 
     if(device === null){
-      throw new AppExcepiton('Device ID does not exist', 400);
+      throw new AppExcepiton('Device ID does not exist', 404);
     }
 
     if(device.userId !== null){
-      throw new AppExcepiton('Device is already linked', 400);
+      throw new AppExcepiton('Device is already linked', 409);
     }
 
     await this.deviceRepository.updateDeviceField("id", deviceId, "userId", userId);

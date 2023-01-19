@@ -1,8 +1,7 @@
-import express, { Router } from 'express';
-
+import { Router } from 'express';
 import multer from 'multer';
 
-import UploadDeviceController from '../controllers/http/UploadDeviceController';
+import UploadDeviceController from '@controllers/http/UploadDeviceController';
 
 const routes = Router();
 

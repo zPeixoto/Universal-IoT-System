@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+
 import { listOfObservers } from '../coap/DeviceController';
 import DeviceService from '@services/DeviceService';
 
@@ -13,11 +14,11 @@ class DeviceController{
     }
 
     public async filterDevicesByUserId(request: Request, response: Response): Promise<Response> {
-      const device = await DeviceService.filterByUserId(
-          request.params.id
-      );
+        const device = await DeviceService.filterByUserId(
+            request.params.id
+        );
 
-      return response.status(201).json(device);
+        return response.status(201).json(device);
     }
 
     public async filterDeviceById(request: Request, response: Response): Promise<Response> {
@@ -26,7 +27,7 @@ class DeviceController{
         );
   
         return response.status(201).json(device);
-      }
+    }
 
     public async filterDevicesOnlineById(request: Request, response: Response): Promise<Response> {
         if(listOfObservers[request.params.id])

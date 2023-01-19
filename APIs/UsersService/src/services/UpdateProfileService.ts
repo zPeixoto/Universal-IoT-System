@@ -13,6 +13,10 @@ interface IRequest {
   newPassword?: string;
 }
 
+interface IResponse {
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
+}
+
 class UpdateProfileService {
   private userRepository;
 
@@ -20,39 +24,39 @@ class UpdateProfileService {
     this.userRepository = new userRepository();
   }
 
-  public async execute({ user_id, email, name, newPassword, password }: IRequest): Promise<Prisma.Users> {
-    const user = await this.userRepository.filterById(user_id);
+  public async execute({ user_id, email, name, newPassword, password }: IRequest): Promise<IResponse> {
+    const userById = await this.userRepository.filterById(user_id);
 
-    if (!user) {
-      throw new AppError('User not found.');
+    if (!userById) {
+      throw new AppError('User not found', 404);
     }
 
     const userWithUpdatedEmail = await this.userRepository.filterByFieldString("email", email);
 
     if (userWithUpdatedEmail && userWithUpdatedEmail.id !== user_id) {
-      throw new AppError('E-mail already in use.');
+      throw new AppError('E-mail already in use', 409);
     }
 
-    user.name = name;
-    user.email = email;
+    userById.name = name;
+    userById.email = email;
 
     if (newPassword && !password) {
-      throw new AppError(
-        'You need to inform the old password to set the new password',
-      );
+      throw new AppError('You need to inform the old password to set the new password', 400);
     }
 
     if (newPassword && password) {
-      const checkOldPassword = await compare(password, user.password);
+      const checkOldPassword = await compare(password, userById.password);
 
       if (!checkOldPassword) {
-        throw new AppError('Old password does not match.');
+        throw new AppError('Old password does not match', 400);
       }
 
-      user.password = await hash(newPassword, 8);
+      userById.password = await hash(newPassword, 8);
     }
 
-    return this.userRepository.updateUser(user);
+    const user  = await this.userRepository.updateUser(userById);
+
+    return { user };
   }
 }
 

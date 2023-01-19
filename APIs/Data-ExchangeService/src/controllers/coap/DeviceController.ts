@@ -1,11 +1,10 @@
 import { IncomingMessage, OutgoingMessage } from "coap";
+
 import AppExcepiton from '@errors/AppException';
-import ReadDeviceService from '@services/DeviceService';
-
-import { IAuthDevice } from '../../interfaces'
-import { IDeviceData } from "@database/drivers/mongoose/model/DeviceData";
-
+import { IAuthDevice } from '@interfaces/index'
 import WebSocketServer from "@servers/webSocketServer";
+import ReadDeviceService from '@services/DeviceService';
+import { IDeviceData } from "@database/drivers/mongoose/model/DeviceData";
 
 export let listOfObservers: { [key: string]: { deviceObserver: OutgoingMessage, deviceIP: string }} = {}; 
 

@@ -12,6 +12,10 @@ interface IRequest {
   avatarFilename: string;
 }
 
+interface IResponse {
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
+}
+
 class UpdateUserAvatarService {
   private userRepository;
 
@@ -19,24 +23,26 @@ class UpdateUserAvatarService {
     this.userRepository = new userRepository();
   }
 
-  public async execute({ user_id, avatarFilename }: IRequest): Promise<Prisma.Users> {
-    const user = await this.userRepository.filterById(user_id);
+  public async execute({ user_id, avatarFilename }: IRequest): Promise<IResponse> {
+    const userById = await this.userRepository.filterById(user_id);
 
-    if (!user) {
-      throw new AppError('Only authenticated users can change avatar.', 401);
+    if (!userById) {
+      throw new AppError('User not found', 404);
     }
 
-    if (user.avatar) {
-      const userAvatarFilePath = path.join(uploadConfig.directory, user.avatar);
+    if (userById.avatar) {
+      const userAvatarFilePath = path.join(uploadConfig.directory, userById.avatar);
 
       if (fs.existsSync(userAvatarFilePath)) {
         await fs.promises.unlink(userAvatarFilePath);
       }
     }
 
-    user.avatar = avatarFilename;
+    userById.avatar = avatarFilename;
 
-    return this.userRepository.updateUserAvatar(user);
+    const user = await this.userRepository.updateUserAvatar(userById);
+
+    return { user }
   }
 }
 

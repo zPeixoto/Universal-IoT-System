@@ -15,7 +15,7 @@ class CreateNotificationService {
     try {
       return (await this.notificationRepository.create({ titleContent, content, recipient_id, notificationType })).transform();
     } catch {
-      throw new AppExcepiton('Error creating notification');
+      throw new AppExcepiton('Error creating notification', 400);
     }
   }
 }

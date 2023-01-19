@@ -4,7 +4,7 @@ import express, { Request, Response, NextFunction } from 'express';
 import AppException from './errors/AppException';
 import { mongodbConnection } from './database/drivers/mongoose';
 
-import routes from './routes/httpRoutes'
+import routes from './routes/http.routes'
 import HttpServer from './servers/httpServer';
 import CoAPServer from './servers/coapServer';
 
@@ -54,8 +54,8 @@ const startServers = async() => {
 
   // HTTP Server
   server.listen(process.env.HTTP_PORT, () => {
-    console.log(`Servidor HTTP em execução na porta ${process.env.HTTP_PORT}.`)
+    console.log(`Microservice Data-Exchange - Listening on port ${process.env.HTTP_PORT}`)
   });
-};
+}; 
 
 startServers();

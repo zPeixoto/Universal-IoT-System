@@ -1,7 +1,7 @@
 import fs from "fs";
 import * as tmp from "tmp";
 import path from 'path';
-import { IFiles } from "../database/drivers/mongoose/model/UploadDevice";
+import { IFiles } from "@database/drivers/mongoose/model/UploadDevice";
 
 interface IWritingFileResult {
   path: string;

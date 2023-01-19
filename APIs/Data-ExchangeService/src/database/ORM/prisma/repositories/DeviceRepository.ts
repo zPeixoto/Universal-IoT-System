@@ -1,5 +1,4 @@
 import Prisma, { PrismaClient } from '@prisma/client'
-import AppExcepiton from '../../../../errors/AppException';
 
 class DeviceRepository{
   

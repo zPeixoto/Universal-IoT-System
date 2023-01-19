@@ -25,7 +25,7 @@ class RefreshToken{
     const refreshToken = await this.refreshTokenRepository.findById(id);
 
     if (!refreshToken) {
-      throw new AppError('Invalid refresh token', 401);
+      throw new AppError('Invalid refresh token', 400);
     }
 
     const jwt_userToken = tokenConfig.jwt_userToken;
@@ -46,7 +46,7 @@ class RefreshToken{
     const refreshToken = await this.refreshTokenRepository.findById(id);
 
     if (!refreshToken) {
-      throw new AppError('Invalid refresh token', 401);
+      throw new AppError('Invalid refresh token', 400);
     }
 
     const jwt_associationToken = tokenConfig.jwt_associationToken;

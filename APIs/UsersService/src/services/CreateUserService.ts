@@ -10,6 +10,10 @@ interface IRequest{
   password: string
 }
 
+interface IResponse {
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
+}
+
 class CreateUserService {
   private userRepository;
 
@@ -17,21 +21,23 @@ class CreateUserService {
     this.userRepository = new userRepository();
   }
 
-  public async execute({ name, email, password }: IRequest): Promise<Prisma.Users> {
+  public async execute({ name, email, password }: IRequest): Promise<IResponse> {
 
     const checkUserExists = await this.userRepository.filterByFieldString("email", email);
 
     if (checkUserExists) {
-      throw new AppError('Email address already used.');
+      throw new AppError('Email address already used', 409);
     }
 
     const hashedPassword = await hash(password, 8);
 
-    return await this.userRepository.createUser({
+    const user = await this.userRepository.createUser({
       name,
       email,
       password: hashedPassword
     });
+
+    return { user };
   }
 }
 

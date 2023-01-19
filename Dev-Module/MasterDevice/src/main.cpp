@@ -678,7 +678,7 @@ void handleBody_connection(AsyncWebServerRequest *request, uint8_t *data, size_t
   memcpy(p, data, len);
   Serial.println(p);
 
-  if(!deserializeJSON(packageHTTP_doc, p)){;
+  if(!deserializeJSON(packageHTTP_doc, p)){
     war=0x01;
     request->send(400, "application/json", "{\"message\":\"Ocorreu um erro na desserialização do objeto. Tente novamente mais tarde. Se o problema persistir, entre em contacto com os serviços técnicos.\"}");
     Serial.println("[DESERIALIZING] Association with device not successful. An error occurred while deserializing the object, check the request body parameters.");

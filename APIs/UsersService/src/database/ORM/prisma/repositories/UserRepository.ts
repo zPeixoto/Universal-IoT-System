@@ -1,7 +1,5 @@
 import Prisma, { PrismaClient } from '@prisma/client'
 
-import AppExcepiton from '../../../../errors/AppError';
-
 interface IRequest {
   name: string;
   email: string;
@@ -26,13 +24,10 @@ class UserRepository{
     })
   }
 
-  public async filterById(id: string): Promise<Prisma.Users> {
+  public async filterById(id: string): Promise<Prisma.Users | null> {
     const user = await this.repository.users.findUnique({
       where: { id: id }
     })
-
-    if(!user)
-      throw new AppExcepiton('User ID does not exist');
 
     return user;
   }

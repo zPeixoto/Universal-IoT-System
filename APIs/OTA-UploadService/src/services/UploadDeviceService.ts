@@ -1,17 +1,15 @@
-import UploadDeviceRepository from '../database/drivers/mongoose/repositories/UploadDeviceRepository';
-import { dataExchangeService, notificationService } from '../utils/api';
-
-import { IFiles, IUploadDevice } from '../database/drivers/mongoose/model/UploadDevice';
-
-import AppException from '../errors/AppException'
-import { AxiosResponse } from 'axios';
-
+import fs from "fs";
 import events from 'events';
+import { AxiosResponse } from 'axios';
 import { spawn, execSync  } from 'child_process';
 
-import { writingFile } from '../utils/writingFile';
+import AppException from '@errors/AppException'
+import { IFiles, IUploadDevice } from '@database/drivers/mongoose/model/UploadDevice';
+import UploadDeviceRepository from '@database/drivers/mongoose/repositories/UploadDeviceRepository';
 
-import fs from "fs";
+import { writingFile } from '@utils/writingFile';
+import { dataExchangeService, notificationService } from '@utils/api';
+
 
 class UploadDeviceService {
   private uploadDeviceService; 
@@ -31,7 +29,7 @@ class UploadDeviceService {
 
     const language_available = process.env.FIRMWARE_LANG_AVAILABLE?.split(';');
     if(!language_available?.filter(element => element === firmwareLanguage).length)
-      throw new AppException('Invalid firmware language.', 401);
+      throw new AppException('Invalid firmware language.', 400);
 
     switch (firmwareLanguage) {
       case "arduino":
@@ -40,7 +38,7 @@ class UploadDeviceService {
         for (let i = 0; i < fileNamesArduino!.length; i++) {
           const foundElement = files!.find(element => element.nameFile == fileNamesArduino![i]);
           if(!foundElement)
-            throw new AppException('files is missing.', 401);
+            throw new AppException('files is missing.', 400);
         }
 
         files.sort((a, b) => a.size - b.size);
@@ -48,13 +46,13 @@ class UploadDeviceService {
         files[1].nameFile="partitions_singleapp.bin"; 
         files[2].nameFile="bootloader.bin"; 
         files[3].nameFile="firmware.bin";
-        // console.log(files);
+
         break;
       case "micropython":
         const regExp = new RegExp(process.env.REQUIRED_FILES_MICROPYTHON!, 'g');
 
         if(!regExp.exec(files[0].nameFile))
-          throw new AppException('files is missing.', 401);
+          throw new AppException('files is missing.', 400);
 
         files[0].nameFile="firmware.bin"; 
         break;
@@ -66,7 +64,7 @@ class UploadDeviceService {
         for (let i = 0; i < fileNamesEspruino!.length; i++) {
           const foundElement = files!.find(element => element.nameFile == fileNamesEspruino![i]);
           if(!foundElement)
-            throw new AppException('files is missing.', 401);
+            throw new AppException('files is missing.', 400);
         }
         
         files.sort((a, b) => a.size - b.size);
@@ -92,12 +90,12 @@ class UploadDeviceService {
         }
       );
     } catch {
-      throw new AppException('Error with server. Try later.', 401);
+      throw new AppException('Error with server. Try later.', 500);
     }
 
     // Verifica se o Device Id está associado ao utilizador.
     if(response.data.userId !== userId)
-      throw new AppException('This device is not associated with this user', 401);
+      throw new AppException('This device is not associated with this user', 409);
   
     // Verifica se o Device Id está online.
     try {      
@@ -112,11 +110,11 @@ class UploadDeviceService {
         }
       );
     } catch {
-      throw new AppException('Error with server. Try later.', 401);
+      throw new AppException('Error with server. Try later.', 500);
     }
 
     if(!response.data.isOnline)
-      throw new AppException('Device is not online', 401);
+      throw new AppException('Device is not online', 409);
    
     const { path, cleanupCallback } = await writingFile(files, userId);
 
@@ -170,7 +168,7 @@ class UploadDeviceService {
             }
           );
         } catch {
-          throw new AppException('Error with server. Try later.', 401);
+          throw new AppException('Error with server. Try later.', 500);
         }
       }else if(data.toString().includes("[ERROR]")){
         console.log(data.toString());
@@ -192,7 +190,7 @@ class UploadDeviceService {
             }
           );
         } catch {
-          throw new AppException('Error with server. Try later.', 401);
+          throw new AppException('Error with server. Try later.', 500);
         }
       }
     });

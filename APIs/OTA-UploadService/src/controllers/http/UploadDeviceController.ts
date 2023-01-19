@@ -1,8 +1,8 @@
-import { Express, Request, Response } from 'express';
 import 'multer';
-import UploadDeviceService from '../../services/UploadDeviceService';
-import AppException from '../../errors/AppException'
-import { IUploadDevice } from '../../database/drivers/mongoose/model/UploadDevice';
+import { Request, Response } from 'express';
+
+import AppException from '@errors/AppException'
+import UploadDeviceService from '@services/UploadDeviceService';
 
 interface MulterRequest extends Request {
     files: any;
@@ -18,9 +18,9 @@ class UploadDeviceController{
             reqData.files = [];
         } catch (error) {
             console.log(error)
-            throw new AppException("Error parsing JSON" , 401);
+            throw new AppException("Error parsing JSON" , 400);
         }
-        // console.log(request);
+
         (request as MulterRequest).files.forEach((element: Express.Multer.File) =>{
             reqData.files.push({
                 nameFile: element.originalname,
@@ -37,8 +37,6 @@ class UploadDeviceController{
             file: Buffer.from(request.body.data)
         })
         
-        //console.log(reqData);
-
         const uploadRequest = await UploadDeviceService.submitUploadRequest(
             reqData
         );

@@ -1,8 +1,7 @@
-import { Request, Response, NextFunction } from 'express';
 import { verify } from 'jsonwebtoken';
+import { Request, Response, NextFunction } from 'express';
 
 import tokenConfig from '@config/tokens';
-
 import AppExcepiton from '@errors/AppException'
 
 interface TokenPayload {
@@ -15,7 +14,7 @@ export default function ensureAuthenticated(request: Request, response: Response
   const authHeader = request.headers.authorization;
 
   if (!authHeader) {
-    throw new AppExcepiton('JWT token is missing', 401);
+    throw new AppExcepiton('This endpoint is only authorized for authenticated users', 401);
   }
 
   const [, token] = authHeader.split(' ');
@@ -29,6 +28,6 @@ export default function ensureAuthenticated(request: Request, response: Response
     
     return next();
   } catch {
-    throw new AppExcepiton('Invalid JWT token', 401);
+    throw new AppExcepiton('Invalid token', 400);
   }
 }

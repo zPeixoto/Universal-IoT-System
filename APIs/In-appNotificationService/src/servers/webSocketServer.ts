@@ -1,6 +1,6 @@
 import { Response, NextFunction }  from 'express';
 import { Server } from 'socket.io';
-import { ISocketParamsRequest } from '../interfaces';
+import { ISocketParamsRequest } from '@interfaces/index';
 import httpServer from 'http';
 import { filterNotificationService as filterNotification } from '@services/FilterNotificationService';
 

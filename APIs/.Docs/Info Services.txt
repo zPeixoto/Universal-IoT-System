@@ -1,12 +1,14 @@
 -> UsersService
-IP HTTP: 127.0.0.1:3333
+IP HTTP: 127.0.0.1:3001
 
 -> DataExchangeService
-IP HTTP: 127.0.0.1:3334
+IP HTTP: 127.0.0.1:3002
 IP CoAP: 127.0.0.1:5683
 
--> In-appNotiticationService
-IP HTTP: 127.0.0.1:3335
-
 -> OTA-Upload
-IP HTTP: 127.0.0.1:3336
+IP HTTP: 127.0.0.1:3003
+
+-> In-appNotiticationService
+IP HTTP: 127.0.0.1:3004
+
+

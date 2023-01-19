@@ -18,11 +18,11 @@ class UpdateNotificationService {
     try {
       notification = await this.notificationRepository.updateReadField({ id, readField })
     } catch (error) {
-      throw new AppExcepiton('Error update the read field');
+      throw new AppExcepiton('Error update the read field', 400);
     }
     
     if(!notification)
-      throw new AppExcepiton('ID does not exist');
+      throw new AppExcepiton('ID does not exist', 404);
 
     return notification
   

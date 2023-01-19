@@ -1,13 +1,12 @@
-import express, { Request, Response, NextFunction }  from 'express';
-import 'express-async-errors';
 import 'dotenv/config';
-import { mongodbConnection } from './database/drivers/mongoose';
-import AppException from './errors/AppException';
-import axios from 'axios';
+import 'express-async-errors';
+import AppException from '@errors/AppException';
+import { mongodbConnection } from '@database/drivers/mongoose';
+import express, { Request, Response, NextFunction }  from 'express';
 
-import routes from './routes';
-import HttpServer from './servers/httpServer';
-import WebSocketServer from './servers/webSocketServer';
+import routes from '@routes/http.routes';
+import HttpServer from '@servers/httpServer';
+import WebSocketServer from '@servers/webSocketServer';
 
 const app = express();
 const server = new HttpServer(app).server;
@@ -36,22 +35,6 @@ const startServer = async () => {
   webSocketServer.connectionEvent();
 
   server.listen(process.env.APP_PORT), () => {
-    /*
-    axios({
-      method: 'POST',
-      url: 'http://localhost:3000/register',
-      headers: {'Content-type':'application/json'},
-      data: 
-        {
-          apiName: process.env.APP_APINAME,
-          protocol: process.env.APP_PROTOCOL,
-          host: process.env.APP_HOST,
-          port: process.env.APP_PORT,
-        }
-    }).then((response) => {
-      console.log(response.data);
-    })
-    */
     console.log(`Microservice in-AppNotification - Listening on port ${process.env.APP_PORT}`);
   };
 }

@@ -1,14 +1,14 @@
-import "reflect-metadata";
 import 'dotenv/config';
-
-import express, { Request, Response, NextFunction } from 'express';
+import 'reflect-metadata';
 import 'express-async-errors';
 
+import express, { Request, Response, NextFunction } from 'express';
+
 import rateLimited from '@middlewares/rateLimiters';
-import routes from './routes';
+import routes from '@routes/http.routes';
 import uploadConfig from '@config/upload';
 
-import AppError from 'errors/AppError';
+import AppError from '@errors/AppError';
 
 const app = express();
 
@@ -35,5 +35,5 @@ app.use((err: Error, request: Request, response: Response, next: NextFunction) =
 });
 
 app.listen(process.env.API_PORT, () => {
-  console.log('Server a rodar na porta 3333...');
+  console.log(`Microservice Users - Listening on port ${process.env.HTTP_PORT}`);
 });

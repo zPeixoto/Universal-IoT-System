@@ -1,6 +1,5 @@
 import { INotification } from '@database/drivers/mongoose/model/Notification';
 import notificationRespository from '@database/drivers/mongoose/repositories/NotificationRepository';
-//import isBase64 from 'is-base64'; Já esta desinstalado
 
 import { IFilterByTimeRangeNotification } from '../interfaces'
 
@@ -19,7 +18,7 @@ class FilterNotificationService {
     try {
       notifications = await this.notificationRepository.filterByRecipientID(recipient_id)
     } catch (error) {
-      throw new AppExcepiton('Error filter notification by recipient ID');
+      throw new AppExcepiton('Error filter notification by recipient ID', 400);
     }
 
     return notifications
@@ -33,7 +32,7 @@ class FilterNotificationService {
     const end_timeObj = new Date(Number(end_time));
 
     if ( !((start_timeObj instanceof Date && !isNaN(start_timeObj.valueOf())) && end_timeObj instanceof Date && !isNaN(end_timeObj.valueOf())) ) {
-      throw new AppExcepiton('Query string with invalid date');
+      throw new AppExcepiton('Query string with invalid date', 400);
     }
 
     if(Math.round(Math.abs((Number(start_timeObj) - Number(end_timeObj)) / oneDay)) <= 31){
@@ -45,10 +44,10 @@ class FilterNotificationService {
         }
 
       } catch (error) {
-        throw new AppExcepiton('Error filter notification by time range');
+        throw new AppExcepiton('Error filter notification by time range', 400);
       }
     }else{
-      throw new AppExcepiton('Limit query string exceeded (max 1 month)');
+      throw new AppExcepiton('Limit query string exceeded (max 1 month)', 400);
     }
 
     return notifications
@@ -63,7 +62,7 @@ class FilterNotificationService {
 
 
     if ( !(in_lastObj instanceof Date && !isNaN(in_lastObj.valueOf())) ) {
-      throw new AppExcepiton('Query string with invalid date');
+      throw new AppExcepiton('Query string with invalid date', 400);
     }
 
     if((in_lastUnix / oneDay) <= 31){
@@ -75,10 +74,10 @@ class FilterNotificationService {
         }
 
       } catch (error) {
-        throw new AppExcepiton(`Error filter notification in last ${in_last} hours`);
+        throw new AppExcepiton(`Error filter notification in last ${in_last} hours`, 400);
       }
     }else{
-      throw new AppExcepiton('Limit query string exceeded (max 1 month)');
+      throw new AppExcepiton('Limit query string exceeded (max 1 month)', 400);
     }
     return notifications
   }

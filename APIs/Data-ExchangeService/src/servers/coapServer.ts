@@ -1,5 +1,5 @@
 import * as coapServer from "coap";
-import routes from '@routes/coapRoutes';
+import routes from '@routes/coap.routes';
 
 // Configs
 coapServer.parameters.exchangeLifetime = Number(process.env.COAP_ExchangeLifetime);

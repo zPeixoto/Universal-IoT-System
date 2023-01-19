@@ -32,12 +32,13 @@
     "paths": {
       "@utils/*": ["utils/*"],
       "@config/*": ["config/*"],
-      "@errors/*": ["errors/*"],
-      "@services/*": ["services/*"],
-      "@controllers/*": ["controllers/*"],
-      "@servers/*": ["servers/*"],
       "@routes/*": ["routes/*"],
+      "@errors/*": ["errors/*"],
+      "@servers/*": ["servers/*"],
+      "@services/*": ["services/*"],
       "@database/*": ["database/*"],
+      "@interfaces/*": ["interfaces/*"],
+      "@controllers/*": ["controllers/*"],
       "@middlewares/*": ["middlewares/*"]
     },                                      /* Specify a set of entries that re-map imports to additional lookup locations. */
     // "rootDirs": [],                                   /* Allow multiple folders to be treated as one when resolving modules. */

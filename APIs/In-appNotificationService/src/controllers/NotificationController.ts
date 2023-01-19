@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
-import { ISocketParamsRequest } from '../interfaces';
 
 import { createNotificationService as createNotification} from '@services/CreateNotificationService';
 import { updateNotificationService as updateNotification } from '@services/UpdateNotificationService';
 import { filterNotificationService as filterNotification } from '@services/FilterNotificationService';
 
+import { ISocketParamsRequest } from '@interfaces/index';
 
 export default class NotificationController {
   public async create(request: ISocketParamsRequest, response: Response): Promise<Response> {

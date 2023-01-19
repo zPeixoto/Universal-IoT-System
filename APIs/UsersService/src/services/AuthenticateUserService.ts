@@ -13,7 +13,7 @@ interface IRequest {
 }
 
 interface IResponse {
-  user: Prisma.Users;
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
   userToken: string;
   refreshUserToken: Prisma.RefreshUserToken;
 }
@@ -32,13 +32,13 @@ class AutheticateUserService {
     const user = await this.userRepository.filterByFieldString("email", email);
 
     if (!user) {
-      throw new AppError('Incorrect email/password combination.', 401);
+      throw new AppError('Incorrect email/password combination', 401);
     }
 
     const passwordMatched = await compare(password, user.password);
 
     if (!passwordMatched) {
-      throw new AppError('Incorrect email/password combination.', 401);
+      throw new AppError('Incorrect email/password combination', 401);
     }
 
     const jwt_userToken = tokenConfig.jwt_userToken;

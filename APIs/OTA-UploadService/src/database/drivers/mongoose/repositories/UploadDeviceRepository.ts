@@ -1,5 +1,15 @@
-import UploadDevice, { IUploadDevice } from '../model/UploadDevice';
-import { IUpdateUploadDevice } from '../../../../interface/index'
+import UploadDevice, { IFiles, IUploadDevice } from '../model/UploadDevice';
+
+export interface IUpdateUploadDevice{
+  _id?: string;
+  userId?: string;
+  deviceId?: string;
+  firmwareLanguage?: string;
+  uploaded?: boolean;
+  uploadedDate?: Date;
+  files?: IFiles[];
+}
+
 class UploadDeviceRepository {
   private uploadDeviceRepository;
 

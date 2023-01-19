@@ -1,8 +1,9 @@
-import RefreshTokenRepository from "@database/ORM/prisma/repositories/RefreshTokenRepository";
 import { isAfter ,addMinutes, getUnixTime } from 'date-fns';
-import TokenProvider from '@utils/TokenProvider';
-import AppError from '@errors/AppException';
+
 import tokenConfig from '@config/tokens';
+import AppError from '@errors/AppException';
+import TokenProvider from '@utils/TokenProvider';
+import RefreshTokenRepository from "@database/ORM/prisma/repositories/RefreshTokenRepository";
 
 class RefreshToken{
   private refreshTokenRepository;
@@ -15,7 +16,7 @@ class RefreshToken{
     const jwt_reafreshToken = tokenConfig.jw_refreshToken;
     const expiresIn = getUnixTime(addMinutes(new Date(), Number(jwt_reafreshToken.expiresIn.slice(0, -1))));
     
-    const x = await this.refreshTokenRepository.deleteAllRefreshTokenById(deviceId);
+    await this.refreshTokenRepository.deleteAllRefreshTokenById(deviceId);
  
     return this.refreshTokenRepository.createRefreshToken(deviceId, expiresIn);
   }

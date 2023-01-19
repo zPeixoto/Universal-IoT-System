@@ -1,7 +1,7 @@
-import UserDataRepository from '@database/drivers/mongoose/repositories/UserDataRepository';
-import AppExcepiton from '@errors/AppException'
 import tokenConfig from '@config/tokens';
+import AppExcepiton from '@errors/AppException'
 import { IUserData } from '@database/drivers/mongoose/model/UserData';
+import UserDataRepository from '@database/drivers/mongoose/repositories/UserDataRepository';
 
 class UserService {
   private userDataRepository; 

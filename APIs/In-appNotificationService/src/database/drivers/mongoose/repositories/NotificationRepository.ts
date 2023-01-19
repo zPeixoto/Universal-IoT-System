@@ -1,6 +1,6 @@
 import Notification, { INotification } from '../model/Notification';
 
-import { ICreateNotification, IUpdateReadFieldNotification } from '../../../../interfaces'
+import { ICreateNotification, IUpdateReadFieldNotification } from '@interfaces/index'
 
 class NotificationsRepository {
   private notificationRepository;
