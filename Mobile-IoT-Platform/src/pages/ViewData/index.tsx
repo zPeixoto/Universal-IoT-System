@@ -9,7 +9,7 @@ import Button from '../../components/Button';
 import { Dropdown } from 'react-native-element-dropdown';
 
 import socketIO from 'socket.io-client';
-import { dataExchangeService } from '../../services/api';
+import { dataExchangeAPI } from '../../configs/api';
 
 import {
   Container,
@@ -36,7 +36,7 @@ const ViewData = () => {
     await deviceContext.getDevices(userContext.state.user_id, userContext.state.session_token);
   }
 
-  const socket = useMemo(() => socketIO(dataExchangeService.getUri(), {
+  const socket = useMemo(() => socketIO(dataExchangeAPI.getUri(), {
     query: {
       user_id: userContext.state.user_id
     }

@@ -8,7 +8,7 @@ import { IFiles, IUploadDevice } from '@database/drivers/mongoose/model/UploadDe
 import UploadDeviceRepository from '@database/drivers/mongoose/repositories/UploadDeviceRepository';
 
 import { writingFile } from '@utils/writingFile';
-import { dataExchangeService, notificationService } from '@utils/api';
+import { dataExchangeAPI, notificationAPI } from '@utils/api';
 
 
 class UploadDeviceService {
@@ -79,7 +79,7 @@ class UploadDeviceService {
     
     // Verifica se o Device Id existe.
     try {      
-      response = await dataExchangeService.get(
+      response = await dataExchangeAPI.get(
         '/device/filter/deviceid/' + deviceId,
         {
           headers: {
@@ -99,7 +99,7 @@ class UploadDeviceService {
   
     // Verifica se o Device Id está online.
     try {      
-      response = await dataExchangeService.get(
+      response = await dataExchangeAPI.get(
         '/device/filter/online/deviceid/' + deviceId,
         {
           headers: {
@@ -151,7 +151,7 @@ class UploadDeviceService {
         await this.uploadDeviceService.updateReadField(updateId, { uploaded: true, uploadedDate: new Date() });
         cleanupCallback();
         try {      
-          await notificationService.post(
+          await notificationAPI.post(
             '/create',
             {
               "titleContent": "Atualização do firmware concluida!",
@@ -173,7 +173,7 @@ class UploadDeviceService {
       }else if(data.toString().includes("[ERROR]")){
         console.log(data.toString());
         try {      
-          await notificationService.post(
+          await notificationAPI.post(
             '/create',
             {
               "titleContent": "Atualização do firmware falhou",

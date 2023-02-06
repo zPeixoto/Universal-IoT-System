@@ -31,7 +31,7 @@ class UserController{
 
     delete user.password;
 
-    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.API_PORT}/files/${user.avatar}` : null;
+    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
 
     return response.status(200).json({ user: { ...user, avatar_url }, userToken, refreshUserToken });
   }
@@ -44,7 +44,7 @@ class UserController{
     const { user } = await showProfile.execute({ user_id });
 
     delete user.password;
-    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.API_PORT}/files/${user.avatar}` : null;
+    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
 
     return response.status(200).json({ user: { ...user, avatar_url } });
   }
@@ -78,7 +78,7 @@ class UserController{
 
     delete user.password;
 
-    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.API_PORT}/files/${user.avatar}` : null;
+    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
 
     return response.status(200).json({ user: { ...user, avatar_url } });
   }
@@ -119,7 +119,7 @@ class UserController{
 
     delete user.password;
 
-    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.API_PORT}/files/${user.avatar}` : null;
+    const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
 
     return response.status(200).json({ user: { ...user, avatar_url }});
   }

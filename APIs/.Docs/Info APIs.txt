@@ -1,14 +1,14 @@
--> UsersService
+-> Users
 IP HTTP: 127.0.0.1:3001
 
--> DataExchangeService
+-> Data-Exchange
 IP HTTP: 127.0.0.1:3002
 IP CoAP: 127.0.0.1:5683
 
--> OTA-Upload
+-> Slave-Upload
 IP HTTP: 127.0.0.1:3003
 
--> In-appNotiticationService
+-> Notifications
 IP HTTP: 127.0.0.1:3004
 
 

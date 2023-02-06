@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import createDataContext from './createDataContext';
-import { userService } from '../services/api';
+import { usersAPI } from '../configs/api';
 
 import * as Yup from "yup";
 import { userSchemaSignIn } from '../validations/UserValidation';
@@ -73,7 +73,7 @@ const signup = (dispatch: any) =>
     navigation: any;
   }) => {
 	try {
-		const response = await userService.post(
+		const response = await usersAPI.post(
         '/users',
 			{ name, email, password },
 			{ headers: { 'Content-Type': 'application/json' } },
@@ -102,7 +102,7 @@ const signin = (dispatch: any) =>
   }
 
 	try {
-		const response = await userService.post(
+		const response = await usersAPI.post(
 			'/sessions',
 			{ email, password },
 			{ headers: { 'Content-Type': 'application/json' } },
@@ -139,7 +139,7 @@ const signout = (dispatch: any) => async () => {
 const profile = (dispatch: any) => async ({ name, email, password, newPassword, confirmPassword, sessionToken }: { name: string, email: string, password: string, newPassword: string, confirmPassword: string, sessionToken: string }) => {
 
 	try {
-		const response = await userService.put(
+		const response = await usersAPI.put(
 			'/profile',
 			{ name, email, password, newPassword, confirmPassword },
 			{ headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${sessionToken}` } },
@@ -179,7 +179,7 @@ const updateAvatar = (dispatch: any) => async ({ image, sessionToken }: { image:
   })
 
 	try {
-		const response = await userService.patch(
+		const response = await usersAPI.patch(
 			'/profile/avatar',
 			data,
 			{ headers: { 'Authorization': `Bearer ${sessionToken}` } },
@@ -229,7 +229,7 @@ const setNewTokens = (dispatch: any) =>
 
 const getTokenAssociation = (dispatch: any) => async (refreshToken: string) => {
 	try {
-		const response = await userService.post(
+		const response = await usersAPI.post(
 			'/token/refresh_associationtoken',
       {
         "refresh_token": refreshToken

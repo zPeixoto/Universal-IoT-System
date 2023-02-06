@@ -1,7 +1,7 @@
-import { userService } from '../services/api';
+import { usersAPI } from '../configs/api';
 
 export async function RefreshSessionToken(refresh_token: string){
-  return await userService.post(
+  return await usersAPI.post(
     'users/refresh_sessiontoken/',
     {
       refresh_token
@@ -15,7 +15,7 @@ export async function RefreshSessionToken(refresh_token: string){
 }
 
 export async function RefreshAssociationToken(refresh_token: string){
-  return await userService.post(
+  return await usersAPI.post(
     'users/refresh_associationtoken/',
     {
       refresh_token

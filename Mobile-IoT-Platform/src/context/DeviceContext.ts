@@ -1,5 +1,5 @@
 import createDataContext from './createDataContext';
-import { dataExchangeService } from '../services/api';
+import { dataExchangeAPI } from '../configs/api';
 
 // Função Reducer
 const deviceReducer = (state: any, action: any) => {
@@ -17,7 +17,7 @@ const deviceReducer = (state: any, action: any) => {
 
 const getDevices = (dispatch: any) => async (userId: string, sessionToken: string) => {
 	try {
-		const response = await dataExchangeService.get(
+		const response = await dataExchangeAPI.get(
 			'/device/filter/userid/' + userId,
 			{
         headers: {
@@ -36,7 +36,7 @@ const getDevices = (dispatch: any) => async (userId: string, sessionToken: strin
 
 const unlinkDevice = (dispatch: any) => async (deviceId: string, sessionToken: string) => {
 	try {
-		const response = await dataExchangeService.put(
+		const response = await dataExchangeAPI.put(
 			'/device/unlink',
       {
         id: deviceId

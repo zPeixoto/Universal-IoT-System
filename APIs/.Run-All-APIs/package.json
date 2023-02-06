@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "concurrently -n \"Data-Exchange,Users,In-appNotification,OTA-Upload\" -c \"green,blue,magenta,cyan\" \"cd ../Data-ExchangeService && npm run start\" \"cd ../UsersService && npm run start\" \"cd ../In-appNotificationService && npm run start\" \"cd ../OTA-UploadService && npm run start\""
+    "start": "concurrently -n \"Data-Exchange,Users,Notifications,Slave-Upload\" -c \"green,blue,magenta,cyan\" \"cd ../Data-Exchange && npm run start\" \"cd ../Users && npm run start\" \"cd ../Notifications && npm run start\" \"cd ../Slave-Upload && npm run start\""
   },
   "keywords": [],
   "author": "",

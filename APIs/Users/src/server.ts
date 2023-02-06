@@ -34,6 +34,6 @@ app.use((err: Error, request: Request, response: Response, next: NextFunction) =
   });
 });
 
-app.listen(process.env.API_PORT, () => {
+app.listen(process.env.HTTP_PORT, () => {
   console.log(`Microservice Users - Listening on port ${process.env.HTTP_PORT}`);
 });

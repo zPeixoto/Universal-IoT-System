@@ -1,5 +1,5 @@
 import createDataContext from './createDataContext';
-import { notificationService } from '../services/api';
+import { notificationAPI } from '../configs/api';
 
 import notifications from '../utils/notificationsUtils';
 import notificationsUtils from '../utils/notificationsUtils';
@@ -21,7 +21,7 @@ const notificationReducer = (state: any, action: any) => {
 // notifications
 const getNotificationsHTTP = (dispatch: any) => async () => {
 	try {
-		const response = await notificationService.get(
+		const response = await notificationAPI.get(
 			'/filter/lasthours/48',
 			{
         headers: { 'Content-Type': 'application/json' }

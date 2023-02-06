@@ -9,7 +9,7 @@ import FeatherIcon from 'react-native-vector-icons/Feather';
 
 import Loading from '../../pages/Loading';
 
-import { OTA_UploadService } from '../../services/api';
+import { slaveUploadAPI } from '../../configs/api';
 
 import arduinoImg from '../../assets/programsImg/arduino.png';
 import microPythonImg from '../../assets/programsImg/micropython.png';
@@ -248,7 +248,7 @@ const uploadDevice = async (program: any, userId: string, deviceId: string) => {
   formData.append('data', data);
 
   try {
-    const response = await OTA_UploadService.post('/upload/device', formData,
+    const response = await slaveUploadAPI.post('/upload/device', formData,
 			{
         headers: {
           'Content-Type': 'multipart/form-data'
