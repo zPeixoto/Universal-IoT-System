@@ -14,18 +14,18 @@ class DeviceController{
     }
 
     public async filterDevicesByUserId(request: Request, response: Response): Promise<Response> {
-        const device = await DeviceService.filterByUserId(
+        const devices = await DeviceService.filterByUserId(
             request.params.id
         );
 
-        return response.status(201).json(device);
+        return response.status(201).json(devices);
     }
 
     public async filterDeviceById(request: Request, response: Response): Promise<Response> {
         const device = await DeviceService.filterByDeviceId(
             request.params.id
         );
-  
+
         return response.status(201).json(device);
     }
 

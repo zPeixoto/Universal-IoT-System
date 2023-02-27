@@ -16,15 +16,14 @@ routes.post('/sessions', userController.createSession);
 
 // Users Routes
 routes.post('/users', userController.createUser);
-
-// Token Routes
-routes.post('/token/refresh_sessiontoken', userController.refreshSessionToken);
-routes.post('/token/refresh_associationtoken', userController.refreshAssociationToken);
+routes.post('/users/refresh_sessiontoken', userController.refreshSessionToken);
+routes.use(ensureAuthenticated);
+routes.post('/users/refresh_associationtoken', userController.refreshAssociationToken);
 
 // Profile
 routes.use(ensureAuthenticated);
 routes.get('/profile', userController.showProfile);
 routes.put('/profile', userController.updateProfile);
-routes.patch('/profile/avatar', upload.single('avatar'), userController.updateProfile);
+routes.patch('/profile/avatar', upload.single('avatar'), userController.updateAvatar);
 
 export default routes;

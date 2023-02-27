@@ -13,8 +13,8 @@ class RefreshToken{
   }
 
   public async createRefreshToken(deviceId: string){
-    const jwt_reafreshToken = tokenConfig.jw_refreshToken;
-    const expiresIn = getUnixTime(addMinutes(new Date(), Number(jwt_reafreshToken.expiresIn.slice(0, -1))));
+    const jwt_reafreshUserToken = tokenConfig.jw_refreshDeviceToken;
+    const expiresIn = getUnixTime(addMinutes(new Date(), Number(jwt_reafreshUserToken.expiresIn.slice(0, -1))));
     
     await this.refreshTokenRepository.deleteAllRefreshTokenById(deviceId);
  

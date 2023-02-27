@@ -13,7 +13,7 @@ interface IRequest {
 }
 
 interface IResponse {
-  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password' | 'avatar' >> & { password?: string; avatar?: string | null };
   userToken: string;
   refreshUserToken: Prisma.RefreshUserToken;
 }
@@ -42,7 +42,7 @@ class AutheticateUserService {
     }
 
     const jwt_userToken = tokenConfig.jwt_userToken;
-    const userToken = await TokenProvider.generateToken(jwt_userToken.secret!, user.id, jwt_userToken.expiresIn)
+    const userToken = await TokenProvider.generateToken(jwt_userToken.secret!, user.id, jwt_userToken.expiresIn);
 
     const refreshUserToken = await this.generateSessionToken.createRefreshToken(user.id);
 

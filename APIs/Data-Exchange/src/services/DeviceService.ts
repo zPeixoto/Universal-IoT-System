@@ -30,7 +30,7 @@ class DeviceService {
     this.deviceDataRepository = new DeviceDataRepository();
   }
   
-  public async create({ password, userId }: Prisma.Devices): Promise<Prisma.Devices>{
+  public async create({ password, userId }: Prisma.Devices): Promise<IDeviceWithoutPassword>{
     const hashedPassword = await hash(password, 8);
 
     if(userId !== null){
@@ -43,21 +43,20 @@ class DeviceService {
       }
     }
 
-    return await this.deviceRepository.createDevice(hashedPassword, userId);    
+    const device: IDeviceWithoutPassword  = await this.deviceRepository.createDevice(hashedPassword, userId);
+
+    delete device.password;
+
+    return device;
   }
 
   public async filterByUserId(id: string): Promise<IDeviceWithoutPassword[]>{
-    const device: IDeviceWithoutPassword[] = await this.deviceRepository.filterDevicesByUserId(id);   
+    const devices = await this.deviceRepository.filterDevicesByUserId(id);   
 
-    if(device.length == 0)
-      return device;
+    if(devices.length === 0)
+      return devices;
 
-    const deviceWithoutPassword = device.filter(element => { 
-      delete element.password;
-      return element;
-    });
-
-    return deviceWithoutPassword;
+    return devices.map(({ password, ...rest }) => rest);
   }
 
   public async filterByDeviceId(id: string): Promise<IDeviceWithoutPassword>{
@@ -187,13 +186,5 @@ class DeviceService {
     }
   }
 }
-
-// function exclude<Device, Key extends keyof Device>(device: Device[], ...keys: Key ): Omit<Device[], Key> {
-//   for (let key of keys) {
-//     delete device[key]
-//   }
-//   return device
-// }
-
 
 export default new DeviceService();

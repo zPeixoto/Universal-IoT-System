@@ -11,21 +11,17 @@ interface TokenPayload {
   sub: string;
 }
 
-export default function ensureAuthenticated(
-  request: Request,
-  response: Response,
-  next: NextFunction,
-): void {
+export default function ensureAuthenticated(request: Request, response: Response, next: NextFunction): void {
   const authHeader = request.headers.authorization;
 
   if (!authHeader) {
     throw new AppError('This endpoint is only authorized for authenticated users', 401);
   }
 
-  const [, token] = authHeader.split(' ');
+  const [, userToken] = authHeader.split(' ');
 
   try {
-    const decoded = verify(token, tokenConfig.jwt_userToken.secret!);
+    const decoded = verify(userToken, tokenConfig.jwt_userToken.secret!);
 
     const { sub } = decoded as TokenPayload;
 
@@ -35,6 +31,6 @@ export default function ensureAuthenticated(
 
     return next();
   } catch {
-    throw new AppError('Invalid token', 400);
+    throw new AppError('Invalid user token', 400);
   }
 }

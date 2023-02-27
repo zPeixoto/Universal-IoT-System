@@ -29,9 +29,10 @@ class UserController{
       password
     });
 
-    delete user.password;
-
     const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
+
+    delete user.password;
+    delete user.avatar;
 
     return response.status(200).json({ user: { ...user, avatar_url }, userToken, refreshUserToken });
   }
@@ -43,8 +44,10 @@ class UserController{
 
     const { user } = await showProfile.execute({ user_id });
 
-    delete user.password;
     const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
+
+    delete user.password;
+    delete user.avatar;
 
     return response.status(200).json({ user: { ...user, avatar_url } });
   }
@@ -76,9 +79,10 @@ class UserController{
       newPassword,
     });
 
-    delete user.password;
-
     const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
+
+    delete user.password;
+    delete user.avatar;
 
     return response.status(200).json({ user: { ...user, avatar_url } });
   }
@@ -105,8 +109,9 @@ class UserController{
     });
 
     delete user.password;
+    delete user.avatar;
 
-    return response.status(201).json(user);
+    return response.status(201).json({ user: { ...user, avatar_url: null } });
   }
 
   public async updateAvatar(request: Request, response: Response): Promise<Response>{
@@ -117,23 +122,25 @@ class UserController{
       avatarFilename: request.file!.filename,
     });
 
-    delete user.password;
 
     const avatar_url = user.avatar ? `http://${ip.address(process.env.NETWORK_INTERFACE_NAME)}:${process.env.HTTP_PORT}/files/${user.avatar}` : null;
+
+    delete user.password;
+    delete user.avatar;
 
     return response.status(200).json({ user: { ...user, avatar_url }});
   }
 
   public async refreshSessionToken(request: Request, response: Response): Promise<Response>{
-    const refresh_token = await new GenerateToken().refreshSessionToken(request.body.refresh_token);
+    const refreshUserToken = await new GenerateToken().refreshSessionToken(request.body.refreshUserToken);
 
-    return response.status(200).json(refresh_token);
+    return response.status(200).json(refreshUserToken);
   }
 
   public async refreshAssociationToken(request: Request, response: Response): Promise<Response>{
-    const refresh_token = await new GenerateToken().refreshAssociationToken(request.body.refresh_token);
+    const associationToken = await new GenerateToken().refreshAssociationToken(request.user.id);
 
-    return response.status(200).json(refresh_token);
+    return response.status(200).json(associationToken);
   }
 }
 

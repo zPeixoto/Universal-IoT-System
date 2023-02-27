@@ -11,7 +11,7 @@ interface IRequest{
 }
 
 interface IResponse {
-  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password'>> & { password?: string };
+  user: Pick<Prisma.Users, Exclude<keyof Prisma.Users, 'password' | 'avatar'>> & { password?: string; avatar?: string | null };
 }
 
 class CreateUserService {
