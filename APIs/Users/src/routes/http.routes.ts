@@ -18,7 +18,7 @@ routes.post('/sessions', userController.createSession);
 routes.post('/users', userController.createUser);
 routes.post('/users/refresh_sessiontoken', userController.refreshSessionToken);
 routes.use(ensureAuthenticated);
-routes.post('/users/refresh_associationtoken', userController.refreshAssociationToken);
+routes.post('/users/generate_associationtoken', userController.generateAssociationToken);
 
 // Profile
 routes.use(ensureAuthenticated);

@@ -1,6 +1,6 @@
 import Prisma from '@prisma/client'
 import userRepository from '@database/ORM/prisma/repositories/UserRepository';
-import AppError from '@errors/AppError';
+import AppException from '@errors/AppException';
 
 interface IRequest{
   user_id: string,
@@ -21,7 +21,7 @@ class ShowProfileService{
     const user = await this.userRepository.filterById(user_id);
 
     if(!user){
-      throw new AppError('User not found', 404);
+      throw new AppException('User not found', 404);
     }
 
     return { user };

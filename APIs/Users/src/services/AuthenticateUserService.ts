@@ -5,7 +5,7 @@ import GenerateSessionToken from './GenerateTokens';
 import TokenProvider from '@utils/GenerateTokenProvider/TokenProvider';
 import tokenConfig from '@config/tokens';
 
-import AppError from '@errors/AppError';
+import AppException from '@errors/AppException';
 
 interface IRequest {
   email: string;
@@ -32,13 +32,13 @@ class AutheticateUserService {
     const user = await this.userRepository.filterByFieldString("email", email);
 
     if (!user) {
-      throw new AppError('Incorrect email/password combination', 401);
+      throw new AppException('Incorrect email/password combination', 401);
     }
 
     const passwordMatched = await compare(password, user.password);
 
     if (!passwordMatched) {
-      throw new AppError('Incorrect email/password combination', 401);
+      throw new AppException('Incorrect email/password combination', 401);
     }
 
     const jwt_userToken = tokenConfig.jwt_userToken;

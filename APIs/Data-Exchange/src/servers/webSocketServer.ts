@@ -39,7 +39,7 @@ class WebSocketServer{
         WebSocketServer.connectedUsers[user_id] = socket;
         console.log('User with id: ' + user_id + ' -> connected');
 
-        socket.on('message', async (data) => {
+        socket.on('/data_exchange_user-to-device', async (data) => {
           const { userId } = await ReadDeviceService.filterByDeviceId(data.deviceId);
 
           if(userId == data.userId){
@@ -47,7 +47,7 @@ class WebSocketServer{
           }else{
             return;
           }
-          console.log(listOfObservers[data.deviceId]);
+          
           if(listOfObservers[data.deviceId]){
             const req = coap.request({
               host: listOfObservers[data.deviceId].deviceIP,

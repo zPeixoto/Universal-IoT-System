@@ -37,6 +37,8 @@ class UploadDeviceController{
             file: Buffer.from(request.body.data)
         })
         
+        reqData.userId = request.user.id;
+
         const uploadRequest = await UploadDeviceService.submitUploadRequest(
             reqData
         );

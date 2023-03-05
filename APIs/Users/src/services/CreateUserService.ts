@@ -2,7 +2,7 @@ import { hash } from 'bcryptjs';
 import userRepository from '@database/ORM/prisma/repositories/UserRepository';
 import Prisma from '@prisma/client'
 
-import AppError from '@errors/AppError';
+import AppException from '@errors/AppException';
 
 interface IRequest{
   name: string,
@@ -26,7 +26,7 @@ class CreateUserService {
     const checkUserExists = await this.userRepository.filterByFieldString("email", email);
 
     if (checkUserExists) {
-      throw new AppError('Email address already used', 409);
+      throw new AppException('Email address already used', 409);
     }
 
     const hashedPassword = await hash(password, 8);

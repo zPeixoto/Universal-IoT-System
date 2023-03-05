@@ -28,11 +28,11 @@ class UploadDeviceService {
     let response: AxiosResponse<any, any>;
 
     const language_available = process.env.FIRMWARE_LANG_AVAILABLE?.split(';');
-    if(!language_available?.filter(element => element === firmwareLanguage).length)
-      throw new AppException('Invalid firmware language.', 400);
 
+    //if(!language_available?.filter(element => element === firmwareLanguage).length)
+      
     switch (firmwareLanguage) {
-      case "arduino":
+      case language_available![0]: // arrduino
         const fileNamesArduino = process.env.REQUIRED_FILES_ARDUINO?.split(';');
 
         for (let i = 0; i < fileNamesArduino!.length; i++) {
@@ -48,17 +48,9 @@ class UploadDeviceService {
         files[3].nameFile="firmware.bin";
 
         break;
-      case "micropython":
-        const regExp = new RegExp(process.env.REQUIRED_FILES_MICROPYTHON!, 'g');
-
-        if(!regExp.exec(files[0].nameFile))
-          throw new AppException('files is missing.', 400);
-
-        files[0].nameFile="firmware.bin"; 
+      case language_available![1]: // espressif
         break;
-      case "espressif":
-        break;
-      case "espruino":
+      case language_available![2]: // espruino
         const fileNamesEspruino = process.env.REQUIRED_FILES_ESPRUINO?.split(';');
 
         for (let i = 0; i < fileNamesEspruino!.length; i++) {
@@ -73,11 +65,19 @@ class UploadDeviceService {
         files[2].nameFile="bootloader.bin"; 
         files[3].nameFile="firmware.bin";
         break;
-      default:
+      case language_available![3]: // micropython
+        const regExp = new RegExp(process.env.REQUIRED_FILES_MICROPYTHON!, 'g');
+
+        if(!regExp.exec(files[0].nameFile))
+          throw new AppException('files is missing.', 400);
+
+        files[0].nameFile="firmware.bin"; 
         break;
+      default:
+        throw new AppException('Invalid firmware language.', 400);
     }
     
-    // Verifica se o Device Id existe.
+    // // Verifica se o Device Id existe.
     try {      
       response = await dataExchangeAPI.get(
         '/device/filter/deviceid/' + deviceId,

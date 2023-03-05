@@ -1,7 +1,7 @@
 import { isAfter ,addMinutes, getUnixTime } from 'date-fns';
 
 import tokenConfig from '@config/tokens';
-import AppError from '@errors/AppException';
+import AppException from '@errors/AppException';
 import TokenProvider from '@utils/TokenProvider';
 import RefreshTokenRepository from "@database/ORM/prisma/repositories/RefreshTokenRepository";
 
@@ -25,7 +25,7 @@ class RefreshToken{
     const refreshToken = await this.refreshTokenRepository.findById(id);
 
     if (!refreshToken) {
-      throw new AppError('Invalid refresh token', 401);
+      throw new AppException('Invalid refresh token', 401);
     }
 
     const jwt_deviceToken = tokenConfig.jwt_deviceToken;
@@ -39,27 +39,6 @@ class RefreshToken{
     }
 
     return { newUserToken: userToken };
-
-  }
-
-  public async refreshAssociationToken(id: string){
-    // const refreshToken = await this.refreshTokenRepository.findById(id);
-
-    // if (!refreshToken) {
-    //   throw new AppError('Invalid refresh token', 401);
-    // }
-
-    // const jwt_associationToken = tokenConfig.jwt_associationToken;
-    // const associationToken = await TokenProvider.generateToken(jwt_associationToken.secret, refreshToken.userId, jwt_associationToken.expiresIn);
-
-    // const refreshTokenExpired = isAfter(getUnixTime(new Date()), refreshToken.expiresIn);
-
-    // if(refreshTokenExpired){
-    //   await this.refreshTokenRepository.deleteAllRefreshTokenById(refreshToken.userId);
-    //   return { newAssociationToken: associationToken, newRefreshToken: await this.createRefreshToken(refreshToken.userId)}
-    // }
-
-    // return { newAssociationToken: associationToken };
 
   }
 }

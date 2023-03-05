@@ -1,6 +1,6 @@
 export default {
   jwt_userToken: {
-    secret: process.env.AUTH_SECRET,
+    secret: process.env.USER_SESSION_SECRET,
     expiresIn: '1d',
   },
 
@@ -8,8 +8,8 @@ export default {
     expiresIn: '30d'
   },
 
-  jwt_associationToken: {
-    secret: process.env.ASSOCIATION_SECRET,
+  jwt_deviceAssociationToken: {
+    secret: process.env.DEVICE_ASSOCIATION_SECRET,
     expiresIn: '2m',
   }
 };

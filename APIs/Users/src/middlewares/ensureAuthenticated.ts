@@ -3,7 +3,7 @@ import { verify } from 'jsonwebtoken';
 
 import tokenConfig from '@config/tokens';
 
-import AppError from 'errors/AppError';
+import AppException from '@errors/AppException';
 
 interface TokenPayload {
   iat: number;
@@ -15,7 +15,7 @@ export default function ensureAuthenticated(request: Request, response: Response
   const authHeader = request.headers.authorization;
 
   if (!authHeader) {
-    throw new AppError('This endpoint is only authorized for authenticated users', 401);
+    throw new AppException('This endpoint is only authorized for authenticated users', 401);
   }
 
   const [, userToken] = authHeader.split(' ');
@@ -31,6 +31,6 @@ export default function ensureAuthenticated(request: Request, response: Response
 
     return next();
   } catch {
-    throw new AppError('Invalid user token', 400);
+    throw new AppException('Invalid user token', 400);
   }
 }

@@ -13,10 +13,6 @@ const routes = {
         deviceController.execAssociation(req, res);
     },
 
-    "/data_exchange_user-to-device": function(req: IncomingMessage, res: OutgoingMessage){
-        deviceController.execDataExchangeUserToDevice(req, res);
-    },
-
     "/data_exchange_device-to-user": function(req: IncomingMessage, res: OutgoingMessage){
         deviceController.execDataExchangeDeviceToUser(req, res);
     }

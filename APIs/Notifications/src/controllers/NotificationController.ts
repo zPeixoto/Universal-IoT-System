@@ -41,7 +41,6 @@ export default class NotificationController {
   }
 
   public async filterByTimeRange(request: Request, response: Response): Promise<Response> {
-
     const notification = await filterNotification.byTimeRange({
       start_time: request.query.start as string,
       end_time: request.query.end as string

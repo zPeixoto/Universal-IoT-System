@@ -5,7 +5,7 @@ import fs from 'fs';
 import uploadConfig from '@config/upload';
 import userRepository from '@database/ORM/prisma/repositories/UserRepository';
 
-import AppError from '@errors/AppError';
+import AppException from '@errors/AppException';
 
 interface IRequest {
   user_id: string;
@@ -27,7 +27,7 @@ class UpdateUserAvatarService {
     const userById = await this.userRepository.filterById(user_id);
 
     if (!userById) {
-      throw new AppError('User not found', 404);
+      throw new AppException('User not found', 404);
     }
 
     if (userById.avatar) {

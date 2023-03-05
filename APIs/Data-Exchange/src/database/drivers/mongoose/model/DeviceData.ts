@@ -19,8 +19,8 @@ const deviceDataSchema = new Schema(
             required: true
         },
         content: {
-          type: String,
-          default: ""
+            type: String,
+            default: ""
         },
         delivered: {
             type: Boolean,
@@ -34,4 +34,4 @@ const deviceDataSchema = new Schema(
 );
 
 
-export default mongoose.model<IDeviceData>('DeviceData', deviceDataSchema);
+export default mongoose.model<IDeviceData>('devicedata', deviceDataSchema);

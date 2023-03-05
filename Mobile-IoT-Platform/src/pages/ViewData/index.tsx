@@ -45,12 +45,12 @@ const ViewData = () => {
   useEffect(() => {
     loadDevices();
 
-    socket.on('message', ({ content }) => {
+    socket.on('/data_exchange_user-to-device', ({ content }) => {
       setDataInput(data => data.length > 1000 ? data.substring((content.length + 1)*10) + content + '\n' : data + content + '\n');
     });
 
     return () => {
-      socket.off("message");
+      socket.off("/data_exchange_user-to-device");
     };
   },[])
 

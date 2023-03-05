@@ -1,7 +1,7 @@
 import RefreshTokenRepository from "@database/ORM/prisma/repositories/RefreshTokenRepository";
 import { isAfter ,addMinutes, getUnixTime } from 'date-fns';
 import TokenProvider from '@utils/GenerateTokenProvider/TokenProvider';
-import AppError from '@errors/AppError';
+import AppException from '@errors/AppException';
 import tokenConfig from '@config/tokens';
 
 class RefreshToken{
@@ -25,7 +25,7 @@ class RefreshToken{
     const refreshUserToken = await this.refreshTokenRepository.findById(id);
 
     if (!refreshUserToken) {
-      throw new AppError('Invalid refresh user token', 400);
+      throw new AppException('Invalid refresh user token', 400);
     }
 
     const jwt_userToken = tokenConfig.jwt_userToken;
@@ -43,9 +43,9 @@ class RefreshToken{
 
   }
 
-  public async refreshAssociationToken(id: string){
-    const jwt_associationToken = tokenConfig.jwt_associationToken;
-    const associationToken = await TokenProvider.generateToken(jwt_associationToken.secret!, id, jwt_associationToken.expiresIn);
+  public async generateDeviceAssociationToken(id: string){
+    const jwt_deviceAssociationToken = tokenConfig.jwt_deviceAssociationToken;
+    const associationToken = await TokenProvider.generateToken(jwt_deviceAssociationToken.secret!, id, jwt_deviceAssociationToken.expiresIn);
 
     return { newAssociationToken: associationToken };
   }

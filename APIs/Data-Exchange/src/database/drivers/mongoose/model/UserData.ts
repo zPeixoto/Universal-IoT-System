@@ -15,12 +15,12 @@ const userDataSchema = new Schema(
             required: true
         },
         deviceId: {
-          type: String,
-          required: true
+            type: String,
+            required: true
         },
         content: {
-          type: String,
-          default: ""
+            type: String,
+            default: ""
         },
         delivered: {
             type: Boolean,
@@ -34,4 +34,4 @@ const userDataSchema = new Schema(
 );
 
 
-export default mongoose.model<IUserData>('UserData', userDataSchema);
+export default mongoose.model<IUserData>('userdata', userDataSchema);

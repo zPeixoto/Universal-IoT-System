@@ -31,8 +31,7 @@ class DeviceService {
   }
   
   public async create({ password, userId }: Prisma.Devices): Promise<IDeviceWithoutPassword>{
-    const hashedPassword = await hash(password, 8);
-
+    
     if(userId !== null){
       const user = await new PrismaClient().users.findUnique({
         where: { id: userId }
@@ -42,6 +41,8 @@ class DeviceService {
         throw new AppExcepiton('User ID does not exist', 404);
       }
     }
+    
+    const hashedPassword = await hash(password, 8);
 
     const device: IDeviceWithoutPassword  = await this.deviceRepository.createDevice(hashedPassword, userId);
 
@@ -70,7 +71,7 @@ class DeviceService {
     return device;
   }
 
-  public async unlinkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword[]>{
+  public async unlinkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
     
     const user = await new PrismaClient().users.findUnique({
       where: { id: userId }
@@ -92,11 +93,14 @@ class DeviceService {
       throw new AppExcepiton('Device is already unlinked', 409);
     }
     
-    await this.deviceRepository.updateDeviceField("id", deviceId, "userId", null);  
-    return await this.filterByUserId(userId);  
+    const deviceAssociation: IDeviceWithoutPassword = await this.deviceRepository.updateDeviceField("id", deviceId, "userId", null);
+    
+    delete deviceAssociation.password;
+
+    return deviceAssociation;
   }
 
-  public async linkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword[]>{
+  public async linkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
     
     const user = await new PrismaClient().users.findUnique({
       where: { id: userId }
@@ -118,8 +122,11 @@ class DeviceService {
       throw new AppExcepiton('Device is already linked', 409);
     }
 
-    await this.deviceRepository.updateDeviceField("id", deviceId, "userId", userId);
-    return await this.filterByUserId(userId);
+    const deviceAssociation: IDeviceWithoutPassword = await this.deviceRepository.updateDeviceField("id", deviceId, "userId", userId);
+
+    delete deviceAssociation.password;
+
+    return deviceAssociation;
   }
 
   public async auth(id: string, password: string, url: string ): Promise<any>{
@@ -149,8 +156,6 @@ class DeviceService {
 
       if(!validateToken.sub)
           throw new AppExcepiton('There is no id available in the received token', '4.04', 0x130);
-      
-      //await UpdateDeviceService.exec({ id: validateToken.sub, ip });
       
       return { message:"Token validated successfully", validateToken, responseCode: 0x01 };
     } catch {

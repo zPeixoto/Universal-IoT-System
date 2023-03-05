@@ -62,24 +62,6 @@ class DeviceController{
         }
     }
 
-    public async execDataExchangeUserToDevice(req: IncomingMessage, res: OutgoingMessage){ // User -> Device
-        const data: IDeviceData = JSON.parse(req.payload.toString().replace(/[']/g, "\""));
-        
-        const msg = await ReadDeviceService.saveData(data);
-        
-        res.end(JSON.stringify({
-            ...msg,
-            url: req.url
-        }));
-
-        const { userId } = await ReadDeviceService.filterByDeviceId(data.deviceId);
-        
-        if(!userId)
-            return; // Dispositivo não tem nenhum utilizador associado
-        else
-            WebSocketServer.sendDataUsers(userId, data);
-    }
-
     public async execDataExchangeDeviceToUser(req: IncomingMessage, res: OutgoingMessage){ // Device -> User
         let data: IDeviceData;
 

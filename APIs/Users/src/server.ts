@@ -8,7 +8,7 @@ import rateLimited from '@middlewares/rateLimiters';
 import routes from '@routes/http.routes';
 import uploadConfig from '@config/upload';
 
-import AppError from '@errors/AppError';
+import AppException from '@errors/AppException';
 
 const app = express();
 
@@ -18,7 +18,7 @@ app.use('/files', express.static(uploadConfig.directory));
 app.use(routes);
 
 app.use((err: Error, request: Request, response: Response, next: NextFunction) => {
-  if (err instanceof AppError) {
+  if (err instanceof AppException) {
     return response.status(err.statusCode).json({
       status: 'error',
       message: err.message,

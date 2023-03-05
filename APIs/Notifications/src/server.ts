@@ -34,8 +34,8 @@ const startServer = async () => {
   
   webSocketServer.connectionEvent();
 
-  server.listen(process.env.APP_PORT), () => {
-    console.log(`Microservice in-AppNotification - Listening on port ${process.env.APP_PORT}`);
+  server.listen(process.env.HTTP_PORT), () => {
+    console.log(`Microservice in-AppNotification - Listening on port ${process.env.HTTP_PORT}`);
   };
 }
 

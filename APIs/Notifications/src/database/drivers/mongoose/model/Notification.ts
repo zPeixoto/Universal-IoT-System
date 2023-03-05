@@ -49,5 +49,4 @@ notificationSchema.method('transform', function() {
     return obj;
 });
 
-export default mongoose.model<INotification>('Notification', notificationSchema);
-
+export default mongoose.model<INotification>('notification', notificationSchema);
