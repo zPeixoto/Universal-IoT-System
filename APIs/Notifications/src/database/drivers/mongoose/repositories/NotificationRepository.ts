@@ -46,12 +46,13 @@ class NotificationsRepository {
     );
   }
 
-  public async filterInLast_X_Hours(start_time: Date): Promise<INotification[]> {
+  public async filterInLast_X_Hours(recipient_id: string, start_time: Date): Promise<INotification[]> {
     return await this.notificationRepository.find(
       {
         createdAt: {
           $gte: start_time
-        }
+        },
+        recipient_id
       }
     );
   }

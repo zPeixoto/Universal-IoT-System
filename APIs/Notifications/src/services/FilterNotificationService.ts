@@ -53,7 +53,7 @@ class FilterNotificationService {
     return notifications
   }
 
-  public async inLast_X_Hours(in_last: string): Promise<INotification[]>{
+  public async inLast_X_Hours(userId: string, in_last: string): Promise<INotification[]>{
     let notifications: INotification[] = [];
 
     const oneDay = 24 * 60 * 60 * 1000; // hours*minutes*seconds*milliseconds
@@ -67,7 +67,7 @@ class FilterNotificationService {
 
     if((in_lastUnix / oneDay) <= 31){
       try {
-        const queryNotifications = await this.notificationRepository.filterInLast_X_Hours(in_lastObj)
+        const queryNotifications = await this.notificationRepository.filterInLast_X_Hours(userId, in_lastObj)
 
         for (let i = 0; i < queryNotifications.length; i++) {
           notifications.push(queryNotifications[i].transform());

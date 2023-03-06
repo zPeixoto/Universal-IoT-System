@@ -8,13 +8,16 @@ import routes from '@routes/http.routes';
 import HttpServer from '@servers/httpServer';
 import WebSocketServer from '@servers/webSocketServer';
 
+// HTTP Server
 const app = express();
 const server = new HttpServer(app).server;
 const webSocketServer = new WebSocketServer(server);
 
+// Middlewares
 app.use(webSocketServer.reqDefinitionMiddleware);
 app.use(express.json());
 app.use(routes);
+
 app.use((except: Error, request: Request, response: Response, next: NextFunction) => {
   if (except instanceof AppException){
     return response.status(except.statusCode).json({
@@ -34,9 +37,10 @@ const startServer = async () => {
   
   webSocketServer.connectionEvent();
 
-  server.listen(process.env.HTTP_PORT), () => {
-    console.log(`Microservice in-AppNotification - Listening on port ${process.env.HTTP_PORT}`);
-  };
+  // HTTP Service
+  server.listen(process.env.HTTP_PORT, () => {
+    console.log(`Microservice Notifications - Listening on port ${process.env.HTTP_PORT}`);
+  });
 }
 
 startServer()

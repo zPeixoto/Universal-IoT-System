@@ -2,17 +2,22 @@ import { Router } from 'express';
 
 import NoficationController from '@controllers/NotificationController';
 
-import ensureAuthenticated from '@middlewares/ensureAuthenticated';
+import ensureUserAuthenticated from '@middlewares/ensureUserAuthenticated';
+import ensureApiAuthenticated from '@middlewares/ensureApiAuthenticated';
+import ensureLocalhostAuthenticated from '@middlewares/localhostAuthenticated';
 
 const routes = Router();
 const notificationController = new NoficationController();
 
-routes.use(ensureAuthenticated);
-routes.get('/filter', notificationController.filterByTimeRange);
-routes.get('/filter/id/:recipient_id', notificationController.filterByRecipientID); 
-routes.get('/filter/lasthours/:last', notificationController.filterInLast_X_Hours);
+// Localhost Authenticated
+routes.get('/filter', ensureLocalhostAuthenticated, notificationController.filterByTimeRange);
+routes.get('/filter/id/:recipient_id', ensureLocalhostAuthenticated, notificationController.filterByRecipientID); 
 
-routes.post('/create', notificationController.create);
-routes.post('/update', notificationController.updateReadField);
+// User Authenticated
+routes.get('/filter/lasthours/:last', ensureUserAuthenticated, notificationController.filterInLast_X_Hours);
+
+// Api Authenticated
+routes.post('/create', ensureApiAuthenticated, notificationController.create);
+routes.post('/update', ensureApiAuthenticated, notificationController.updateReadField);
 
 export default routes;

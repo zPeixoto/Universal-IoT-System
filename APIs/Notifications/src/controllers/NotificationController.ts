@@ -8,12 +8,10 @@ import { ISocketParamsRequest } from '@interfaces/index';
 
 export default class NotificationController {
   public async create(request: ISocketParamsRequest, response: Response): Promise<Response> {
-
     const notification = await createNotification.exec(
       request.body 
     );
     
-    console.log(request.connectedUsers);
     const socketID = request.connectedUsers[notification.recipient_id];
     
     if(socketID){
@@ -51,8 +49,7 @@ export default class NotificationController {
   }
 
   public async filterInLast_X_Hours(request: Request, response: Response): Promise<Response> {
-
-    const notification = await filterNotification.inLast_X_Hours(request.params.last);
+    const notification = await filterNotification.inLast_X_Hours(request.user.id!, request.params.last);
 
     response.header('X-UnixTime-Server', Date.now().toString());
     return response.json(notification);

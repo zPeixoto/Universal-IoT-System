@@ -2,7 +2,7 @@ import Prisma from '@prisma/client'
 import { compare } from 'bcryptjs';
 import UserRepository from '@database/ORM/prisma/repositories/UserRepository';
 import GenerateSessionToken from './GenerateTokens';
-import TokenProvider from '@utils/GenerateTokenProvider/TokenProvider';
+import TokenProvider from '@utils/GenerateTokenProvider/tokenProvider';
 import tokenConfig from '@config/tokens';
 
 import AppException from '@errors/AppException';

@@ -20,7 +20,7 @@ class UploadDeviceController{
             console.log(error)
             throw new AppException("Error parsing JSON" , 400);
         }
-
+        
         (request as MulterRequest).files.forEach((element: Express.Multer.File) =>{
             reqData.files.push({
                 nameFile: element.originalname,
@@ -29,7 +29,7 @@ class UploadDeviceController{
                 file: element.buffer
             })
         });
-
+        
         reqData.files.push({
             nameFile: 'info.txt',
             encoding: '7bit',

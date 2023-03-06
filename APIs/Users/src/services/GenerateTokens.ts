@@ -1,6 +1,6 @@
 import RefreshTokenRepository from "@database/ORM/prisma/repositories/RefreshTokenRepository";
 import { isAfter ,addMinutes, getUnixTime } from 'date-fns';
-import TokenProvider from '@utils/GenerateTokenProvider/TokenProvider';
+import TokenProvider from '@utils/GenerateTokenProvider/tokenProvider';
 import AppException from '@errors/AppException';
 import tokenConfig from '@config/tokens';
 

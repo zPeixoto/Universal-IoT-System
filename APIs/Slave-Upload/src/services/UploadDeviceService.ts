@@ -1,6 +1,6 @@
 import fs from "fs";
 import events from 'events';
-import { AxiosResponse } from 'axios';
+import { AxiosError, AxiosResponse } from 'axios';
 import { spawn, execSync  } from 'child_process';
 
 import AppException from '@errors/AppException'
@@ -10,6 +10,8 @@ import UploadDeviceRepository from '@database/drivers/mongoose/repositories/Uplo
 import { writingFile } from '@utils/writingFile';
 import { dataExchangeAPI, notificationAPI } from '@utils/api';
 
+import tokenConfig from '@config/tokens';
+import TokenProvider from '@utils/GenerateTokenProvider/tokenProvider';
 
 class UploadDeviceService {
   private uploadDeviceService; 
@@ -29,12 +31,13 @@ class UploadDeviceService {
 
     const language_available = process.env.FIRMWARE_LANG_AVAILABLE?.split(';');
 
+
     //if(!language_available?.filter(element => element === firmwareLanguage).length)
       
     switch (firmwareLanguage) {
-      case language_available![0]: // arrduino
+      case language_available![0]: // arduino
         const fileNamesArduino = process.env.REQUIRED_FILES_ARDUINO?.split(';');
-
+       
         for (let i = 0; i < fileNamesArduino!.length; i++) {
           const foundElement = files!.find(element => element.nameFile == fileNamesArduino![i]);
           if(!foundElement)
@@ -77,14 +80,14 @@ class UploadDeviceService {
         throw new AppException('Invalid firmware language.', 400);
     }
     
-    // // Verifica se o Device Id existe.
+    // Verifica se o Device Id existe.
     try {      
       response = await dataExchangeAPI.get(
         '/device/filter/deviceid/' + deviceId,
         {
           headers: {
             'Content-Type': 'application/json',
-            //'Authorization': 'Bearer '+ sessionToken
+            // 'Authorization': 'Bearer '+ sessionToken
           },
           validateStatus: () => true
         }
@@ -113,8 +116,8 @@ class UploadDeviceService {
       throw new AppException('Error with server. Try later.', 500);
     }
 
-    if(!response.data.isOnline)
-      throw new AppException('Device is not online', 409);
+    // if(!response.data.isOnline)
+    //   throw new AppException('Device is not online', 409);
    
     const { path, cleanupCallback } = await writingFile(files, userId);
 
@@ -128,8 +131,10 @@ class UploadDeviceService {
       firmwareLanguage,
       files
     });
-    
-    this.newFirmwareEmitter.emit('UploadNewFirmware', deviceUploadData._id, deviceUploadData.userId, response.data.deviceIP, path, cleanupCallback);
+
+    const jwt_apiToken = tokenConfig.jwt_apiToken;
+    const apiToken = await TokenProvider.generateToken(jwt_apiToken.secret!, "Slave-Upload", jwt_apiToken.expiresIn);
+    this.newFirmwareEmitter.emit('UploadNewFirmware', deviceUploadData._id, deviceUploadData.userId, response.data.deviceIP, path, apiToken, cleanupCallback);
     
     deviceUploadData.files = undefined!;
     deviceUploadData.uploaded = undefined; 
@@ -138,11 +143,13 @@ class UploadDeviceService {
   }
 
 
-  public async uploadNewFirmware(updateId: string, userId:string, deviceIp: string, path: Buffer, cleanupCallback: () => void) {
+  public async uploadNewFirmware(updateId: string, userId:string, deviceIp: string, path: Buffer, apiToken: string, cleanupCallback: () => void) {
+    let response = "";
+
     console.log("Evento iniciado...");
 
     const returnCmd = spawn('python', ['./tools/espota.py', '-i', deviceIp, '-p', process.env.OTA_PORT!, '-f', `${path}\\spiffs.bin`,'-s', '-d', '-r', '2>&1'],  {shell: true});
-    
+
     // Exibe o conteúdo do diretório atual no console
     returnCmd.stdout.on('data', async (data) => {
       console.log(data.toString());
@@ -151,7 +158,7 @@ class UploadDeviceService {
         await this.uploadDeviceService.updateReadField(updateId, { uploaded: true, uploadedDate: new Date() });
         cleanupCallback();
         try {      
-          await notificationAPI.post(
+          response = await notificationAPI.post(
             '/create',
             {
               "titleContent": "Atualização do firmware concluida!",
@@ -162,13 +169,13 @@ class UploadDeviceService {
             {
               headers: {
                 'Content-Type': 'application/json',
-                //'Authorization': 'Bearer '+ sessionToken
+                'Authorization': 'Bearer '+ apiToken
               },
-              validateStatus: () => true
             }
           );
-        } catch {
-          throw new AppException('Error with server. Try later.', 500);
+        } catch(err) {
+          const error = err as AxiosError<Error>;
+          console.log(`Error response from Notifications API: ${JSON.stringify(error.response!.data)}`); // Error 500
         }
       }else if(data.toString().includes("[ERROR]")){
         console.log(data.toString());
@@ -184,13 +191,13 @@ class UploadDeviceService {
             {
               headers: {
                 'Content-Type': 'application/json',
-                //'Authorization': 'Bearer '+ sessionToken
+                'Authorization': 'Bearer '+ apiToken
               },
-              validateStatus: () => true
             }
           );
-        } catch {
-          throw new AppException('Error with server. Try later.', 500);
+        } catch(err) {
+          const error = err as AxiosError<Error>;
+          console.log(`Error response from Notifications API: ${JSON.stringify(error.response!.data)}`); // Error 500
         }
       }
     });

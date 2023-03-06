@@ -34,7 +34,7 @@ const startServers = async() => {
 
     // HTTP Service
     server.listen(process.env.HTTP_PORT, () => {
-      console.log(`Microservice OTA-Upload - Listening on port ${process.env.HTTP_PORT}`)
+      console.log(`Microservice Slave-Upload - Listening on port ${process.env.HTTP_PORT}`)
     });
 };
   

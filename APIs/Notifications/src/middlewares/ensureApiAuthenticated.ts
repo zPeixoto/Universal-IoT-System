@@ -11,26 +11,25 @@ interface TokenPayload {
   sub: string;
 }
 
-export default function ensureAuthenticated(request: Request, response: Response, next: NextFunction): void {
+export default function ensureApiAuthenticated(request: Request, response: Response, next: NextFunction): void {
   const authHeader = request.headers.authorization;
 
   if (!authHeader) {
-    throw new AppException('This endpoint is only authorized for authenticated users', 401);
+    throw new AppException('This endpoint is only authorized for authenticated APIs', 401);
   }
-
-  const [, userToken] = authHeader.split(' ');
+  const [, apiToken] = authHeader.split(' ');
 
   try {
-    const decoded = verify(userToken, tokenConfig.jwt_userToken.secret!);
+    const decoded = verify(apiToken, tokenConfig.jwt_apiToken.secret!);
 
     const { sub } = decoded as TokenPayload;
 
     request.user = {
-      id: sub,
+      apiName: sub,
     };
 
     return next();
   } catch {
-    throw new AppException('Invalid user token', 400);
+    throw new AppException('Invalid API token', 400);
   }
 }
