@@ -604,7 +604,7 @@ void callback_response(CoapPacket &packet, IPAddress ip, int port){
     function = function | 0x01;
   } else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x129){ // Token Inválido
     sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
-    coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
+    coap.observe(ip, CoAP_CON_PORT, "connection_device", package, strlen(package));
   } else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x131){ // Incorret Username
     handle_unexpected_events(0, 1);
   } else if(packageCoAP_doc["url"] == "/connection_device" && packageCoAP_doc["responseCode"] == 0x132){ // Incorret Password
@@ -697,7 +697,7 @@ void handleBody_connection(AsyncWebServerRequest *request, uint8_t *data, size_t
 
   if(begin_WIFI_MODE_STA(packageHTTP_doc["ssid"], packageHTTP_doc["password"])){
     sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
-    coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
+    coap.observe(ip, CoAP_CON_PORT, "connection_device", package, strlen(package));
 
     previousTime = millis();
     while((function & 0x01) != 1){
@@ -892,10 +892,10 @@ void setup() {
       if(spiffs0_doc["deviceSessionToken"] != ""){  // Com token de autenticação
         sprintf(package, "{'sessionToken':'%s'}", spiffs0_doc["deviceSessionToken"].as<const char*>());
         Serial.println(package);
-        coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
+        coap.observe(ip, CoAP_CON_PORT, "connection_device", package, strlen(package));
       }else{  // Sem token de autenticação
         sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
-        coap.observe(ip, CoAP_PORT, "connection_device", package, strlen(package));
+        coap.observe(ip, CoAP_CON_PORT, "connection_device", package, strlen(package));
       }
 
       previousTime = millis();
@@ -938,7 +938,7 @@ void loop() {
   //   sprintf(package, "{'deviceId':'%s','content':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), inputSerial);
   
   //   Serial.println(package);
-  //   coap.post(ip, CoAP_PORT, "data_exchange_device-to-user", package, strlen(package));
+  //   coap.post(ip, CoAP_DATA_PORT, "data_exchange_device-to-user", package, strlen(package));
 
   //   inputSerial[0] = '\0';
   //   stringComplete = false;

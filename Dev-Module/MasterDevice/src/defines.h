@@ -3,7 +3,8 @@
 #define WARNING_LED 25
 
 #define DNS_PORT 53
-#define CoAP_PORT 5683
+#define CoAP_CON_PORT 5683
+#define CoAP_DATA_PORT 5684
 
 #define RXD2 16
 #define TXD2 17

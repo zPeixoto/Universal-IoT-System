@@ -6,9 +6,6 @@
   "scripts": {
     "start": "ts-node-dev -r tsconfig-paths/register --transpile-only src/server.ts"
   },
-  "prisma": {
-    "schema": "src/database/ORM/prisma/prisma/schema.prisma"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -25,6 +22,7 @@
   },
   "dependencies": {
     "@prisma/client": "^4.11.0",
+    "axios": "^1.3.4",
     "bcryptjs": "^2.4.3",
     "coap": "^1.3.0",
     "date-fns": "^2.29.3",

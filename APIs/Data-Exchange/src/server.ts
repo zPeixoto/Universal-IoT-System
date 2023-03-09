@@ -1,16 +1,16 @@
 import 'dotenv/config';
 import 'express-async-errors';
 import express, { Request, Response, NextFunction } from 'express';
-import AppException from './errors/AppException';
-import { mongodbConnection } from './database/drivers/mongoose';
+import AppException from '@errors/AppException';
+import { mongodbConnection } from '@database/drivers/mongoose';
 
-import routes from './routes/http.routes'
-import HttpServer from './servers/httpServer';
-import CoAPServer from './servers/coapServer';
+import routes from '@routes/http.routes'
+import HttpServer from '@servers/httpServer';
+import CoAPServer from '@servers/coapServer';
 
-import DeviceController from './controllers/coap/DeviceController';
+import DeviceController from '@controllers/coap/DeviceController';
 
-import WebSocketServer from './servers/webSocketServer';
+import WebSocketServer from '@servers/webSocketServer';
 
 // HTTP Server
 const app = express();
@@ -43,7 +43,6 @@ app.use((except: Error, request: Request, response: Response, next: NextFunction
 
 const startServers = async() => {
   await mongodbConnection();
-  await DeviceController.verifyConnectionLoop();
 
   webSocketServer.connectionEvent();
 

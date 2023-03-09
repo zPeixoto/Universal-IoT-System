@@ -8,7 +8,7 @@ import { IFiles, IUploadDevice } from '@database/drivers/mongoose/model/UploadDe
 import UploadDeviceRepository from '@database/drivers/mongoose/repositories/UploadDeviceRepository';
 
 import { writingFile } from '@utils/writingFile';
-import { dataExchangeAPI, notificationAPI } from '@utils/api';
+import { devicesAPI, notificationsAPI } from '@utils/api';
 
 import tokenConfig from '@config/tokens';
 import TokenProvider from '@utils/GenerateTokenProvider/tokenProvider';
@@ -82,7 +82,7 @@ class UploadDeviceService {
     
     // Verifica se o Device Id existe.
     try {      
-      response = await dataExchangeAPI.get(
+      response = await devicesAPI.get(
         '/device/filter/deviceid/' + deviceId,
         {
           headers: {
@@ -100,14 +100,17 @@ class UploadDeviceService {
     if(response.data.userId !== userId)
       throw new AppException('This device is not associated with this user', 409);
   
+    const jwt_apiToken = tokenConfig.jwt_apiToken;
+    const apiToken = await TokenProvider.generateToken(jwt_apiToken.secret!, "Slave-Upload API", jwt_apiToken.expiresIn);
+
     // Verifica se o Device Id está online.
     try {      
-      response = await dataExchangeAPI.get(
+      response = await devicesAPI.get(
         '/device/filter/online/deviceid/' + deviceId,
         {
           headers: {
             'Content-Type': 'application/json',
-            //'Authorization': 'Bearer '+ sessionToken
+            'Authorization': 'Bearer '+ apiToken
           },
           validateStatus: () => true
         }
@@ -132,8 +135,7 @@ class UploadDeviceService {
       files
     });
 
-    const jwt_apiToken = tokenConfig.jwt_apiToken;
-    const apiToken = await TokenProvider.generateToken(jwt_apiToken.secret!, "Slave-Upload", jwt_apiToken.expiresIn);
+
     this.newFirmwareEmitter.emit('UploadNewFirmware', deviceUploadData._id, deviceUploadData.userId, response.data.deviceIP, path, apiToken, cleanupCallback);
     
     deviceUploadData.files = undefined!;
@@ -158,7 +160,7 @@ class UploadDeviceService {
         await this.uploadDeviceService.updateReadField(updateId, { uploaded: true, uploadedDate: new Date() });
         cleanupCallback();
         try {      
-          response = await notificationAPI.post(
+          response = await notificationsAPI.post(
             '/create',
             {
               "titleContent": "Atualização do firmware concluida!",
@@ -180,7 +182,7 @@ class UploadDeviceService {
       }else if(data.toString().includes("[ERROR]")){
         console.log(data.toString());
         try {      
-          await notificationAPI.post(
+          await notificationsAPI.post(
             '/create',
             {
               "titleContent": "Atualização do firmware falhou",

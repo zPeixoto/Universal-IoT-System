@@ -18,6 +18,6 @@ routes.get('/filter/lasthours/:last', ensureUserAuthenticated, notificationContr
 
 // Api Authenticated
 routes.post('/create', ensureApiAuthenticated, notificationController.create);
-routes.post('/update', ensureApiAuthenticated, notificationController.updateReadField);
+routes.post('/update/read_field', ensureApiAuthenticated, notificationController.updateReadField);
 
 export default routes;

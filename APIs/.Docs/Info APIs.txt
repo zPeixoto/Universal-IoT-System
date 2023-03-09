@@ -11,4 +11,6 @@ IP HTTP: 127.0.0.1:3003
 -> Notifications
 IP HTTP: 127.0.0.1:3004
 
-
+-> Devices
+IP HTTP: 127.0.0.1:3005
+IP CoAP: 127.0.0.1:5684

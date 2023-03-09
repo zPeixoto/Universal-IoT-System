@@ -1,15 +1,15 @@
-import { compare, hash } from 'bcryptjs';
 import { verify, JwtPayload } from 'jsonwebtoken';
-import Prisma, { PrismaClient } from '@prisma/client'
 
 import tokenConfig from '@config/tokens';
 import AppExcepiton from '@errors/AppException'
-import TokenProvider from '@utils/TokenProvider';
-import GenerateDeviceToken from './GenerateTokens';
 import WebSocketServer from "@servers/webSocketServer";
 import { IDeviceData } from '@database/drivers/mongoose/model/DeviceData';
-import DeviceRepository from '@database/ORM/prisma/repositories/DeviceRepository';
 import DeviceDataRepository from '@database/drivers/mongoose/repositories/DeviceDataRepository';
+import AppException from '@errors/AppException';
+import { devicesAPI } from '@utils/api';
+import TokenProvider from '@utils/TokenProvider';
+import {AxiosResponse} from 'axios';
+
 
 interface IDeviceWithoutPassword {
   id: string
@@ -20,135 +20,12 @@ interface IDeviceWithoutPassword {
 }
 
 class DeviceService {
-  private deviceRepository; 
-  private generateDeviceToken; 
   private deviceDataRepository; 
 
   constructor(){
-    this.deviceRepository = new DeviceRepository();
-    this.generateDeviceToken = new GenerateDeviceToken();
     this.deviceDataRepository = new DeviceDataRepository();
   }
   
-  public async create({ password, userId }: Prisma.Devices): Promise<IDeviceWithoutPassword>{
-    
-    if(userId !== null){
-      const user = await new PrismaClient().users.findUnique({
-        where: { id: userId }
-      })
-      
-      if(user === null){
-        throw new AppExcepiton('User ID does not exist', 404);
-      }
-    }
-    
-    const hashedPassword = await hash(password, 8);
-
-    const device: IDeviceWithoutPassword  = await this.deviceRepository.createDevice(hashedPassword, userId);
-
-    delete device.password;
-
-    return device;
-  }
-
-  public async filterByUserId(id: string): Promise<IDeviceWithoutPassword[]>{
-    const devices = await this.deviceRepository.filterDevicesByUserId(id);   
-
-    if(devices.length === 0)
-      return devices;
-
-    return devices.map(({ password, ...rest }) => rest);
-  }
-
-  public async filterByDeviceId(id: string): Promise<IDeviceWithoutPassword>{
-    const device: IDeviceWithoutPassword | null = await this.deviceRepository.filterDeviceById(id);   
-   
-    if(device === null)
-      throw new AppExcepiton('Device ID does not exist', 404);
-
-    delete device.password;
-
-    return device;
-  }
-
-  public async unlinkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
-    
-    const user = await new PrismaClient().users.findUnique({
-      where: { id: userId }
-    })
-    
-    if(user === null){
-      throw new AppExcepiton('User ID does not exist', 404);
-    }
-    
-    const device = await new PrismaClient().devices.findUnique({
-      where: { id: deviceId }
-    })
-
-    if(device === null){
-      throw new AppExcepiton('Device ID does not exist', 404);
-    }
-
-    if(device.userId === null){
-      throw new AppExcepiton('Device is already unlinked', 409);
-    }
-    
-    const deviceAssociation: IDeviceWithoutPassword = await this.deviceRepository.updateDeviceField("id", deviceId, "userId", null);
-    
-    delete deviceAssociation.password;
-
-    return deviceAssociation;
-  }
-
-  public async linkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
-    
-    const user = await new PrismaClient().users.findUnique({
-      where: { id: userId }
-    })
-    
-    if(user === null){
-      throw new AppExcepiton('User ID does not exist', 404);
-    }
-
-    const device = await new PrismaClient().devices.findUnique({
-      where: { id: deviceId }
-    })
-
-    if(device === null){
-      throw new AppExcepiton('Device ID does not exist', 404);
-    }
-
-    if(device.userId !== null){
-      throw new AppExcepiton('Device is already linked', 409);
-    }
-
-    const deviceAssociation: IDeviceWithoutPassword = await this.deviceRepository.updateDeviceField("id", deviceId, "userId", userId);
-
-    delete deviceAssociation.password;
-
-    return deviceAssociation;
-  }
-
-  public async auth(id: string, password: string, url: string ): Promise<any>{
-    const device = await this.deviceRepository.filterDeviceById(id);
-    
-    if(!device){
-        throw new AppExcepiton('Device ID does not exist', '4.04', 0x131);
-    }
-    
-    const passwordMatched = await compare(password, device.password);
-
-    if(!passwordMatched)
-        throw new AppExcepiton('Incorrect password', '4.01', 0x132);
-
-    const jwt_deviceToken = tokenConfig.jwt_deviceToken;
-    const sessionToken = await TokenProvider.generateToken(jwt_deviceToken.secret!, device.id, jwt_deviceToken.expiresIn);
-
-    const refreshDeviceToken = await this.generateDeviceToken.createRefreshToken(device.id);
-
-    return { message: "Authentication done successfully", url, sessionToken, refreshDeviceToken, responseCode: 0x00 };
-  }
-
   public async verifyAuthToken(token: string): Promise<any>{
     try {
       const jwt_deviceToken = tokenConfig.jwt_deviceToken;
@@ -165,25 +42,44 @@ class DeviceService {
 
   public async saveData({ deviceId, content }: IDeviceData): Promise<any>{ 
     try {
+      let device: AxiosResponse<IDeviceWithoutPassword>;
       const jwt_deviceToken = tokenConfig.jwt_deviceToken;
+
       //const validateToken: JwtPayload = verify(token, jwt_deviceToken.secret!) as JwtPayload;
 
       // if(!validateToken.sub)
       //     throw new AppExcepiton('There is no id available in the received token', '4.04', 0x130);
 
-      const device = await this.filterByDeviceId(deviceId);
+      const jwt_apiToken = tokenConfig.jwt_apiToken;
+      const apiToken = await TokenProvider.generateToken(jwt_apiToken.secret!, "Data-Exchange API", jwt_apiToken.expiresIn);
 
-      if(device.userId == null)
+      try {      
+        device = await devicesAPI.get(
+          '/device/filter/deviceid/' + deviceId,
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer '+ apiToken
+            },
+            validateStatus: () => true
+          }
+        );
+      } catch {
+        throw new AppException('Error with server. Try later.', 500);
+      }
+
+
+      if(device.data.userId == null)
         return { message:"No user associated with this device", responseCode: 0x01 };
       
       const deviceData = await this.deviceDataRepository.create({ 
         deviceId, 
-        userId: device.userId, 
+        userId: device.data.userId, 
         content 
       });
       
       if(deviceData.userId)
-          WebSocketServer.sendDataUsers(deviceData.userId, { deviceId, userId: device.userId, content });
+          WebSocketServer.sendDataUsers(deviceData.userId, { deviceId, userId: device.data.userId, content });
 
       return { message:"The data has been saved", deviceData, responseCode: 0x01 };
     } catch {

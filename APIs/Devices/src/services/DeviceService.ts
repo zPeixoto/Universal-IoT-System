@@ -1,0 +1,162 @@
+import { compare, hash } from 'bcryptjs';
+import { verify, JwtPayload } from 'jsonwebtoken';
+import Prisma, { PrismaClient } from '@prisma/client'
+
+import tokenConfig from '@config/tokens';
+import AppExcepiton from '@errors/AppException'
+import TokenProvider from '@utils/TokenProvider';
+import GenerateDeviceToken from './GenerateTokens';
+import DeviceRepository from '@database/ORM/prisma/repositories/DeviceRepository';
+
+interface IDeviceWithoutPassword {
+  id: string
+  password?: string
+  userId: string | null
+  createdAt: Date 
+  updatedAt: Date 
+}
+
+class DeviceService {
+  private deviceRepository; 
+  private generateDeviceToken;  
+
+  constructor(){
+    this.deviceRepository = new DeviceRepository();
+    this.generateDeviceToken = new GenerateDeviceToken();
+  }
+  
+  public async create({ password, userId }: Prisma.Devices): Promise<IDeviceWithoutPassword>{
+    
+    if(userId !== null){
+      const user = await new PrismaClient().users.findUnique({
+        where: { id: userId }
+      })
+      
+      if(user === null){
+        throw new AppExcepiton('User ID does not exist', 404);
+      }
+    }
+    
+    const hashedPassword = await hash(password, 8);
+
+    const device: IDeviceWithoutPassword  = await this.deviceRepository.createDevice(hashedPassword, userId);
+
+    delete device.password;
+
+    return device;
+  }
+
+  public async filterByUserId(id: string): Promise<IDeviceWithoutPassword[]>{
+    const devices = await this.deviceRepository.filterDevicesByUserId(id);   
+
+    if(devices.length === 0)
+      return devices;
+
+    return devices.map(({ password, ...rest }) => rest);
+  }
+
+  public async filterByDeviceId(id: string): Promise<IDeviceWithoutPassword>{
+    const device: IDeviceWithoutPassword | null = await this.deviceRepository.filterDeviceById(id);   
+   
+    if(device === null)
+      throw new AppExcepiton('Device ID does not exist', 404);
+
+    delete device.password;
+
+    return device;
+  }
+
+  public async unlinkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
+    
+    const user = await new PrismaClient().users.findUnique({
+      where: { id: userId }
+    })
+    
+    if(user === null){
+      throw new AppExcepiton('User ID does not exist', 404);
+    }
+    
+    const device = await new PrismaClient().devices.findUnique({
+      where: { id: deviceId }
+    })
+
+    if(device === null){
+      throw new AppExcepiton('Device ID does not exist', 404);
+    }
+
+    if(device.userId === null){
+      throw new AppExcepiton('Device is already unlinked', 409);
+    }
+    
+    const deviceAssociation: IDeviceWithoutPassword = await this.deviceRepository.updateDeviceField("id", deviceId, "userId", null);
+    
+    delete deviceAssociation.password;
+
+    return deviceAssociation;
+  }
+
+  public async linkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
+    
+    const user = await new PrismaClient().users.findUnique({
+      where: { id: userId }
+    })
+    
+    if(user === null){
+      throw new AppExcepiton('User ID does not exist', 404);
+    }
+
+    const device = await new PrismaClient().devices.findUnique({
+      where: { id: deviceId }
+    })
+
+    if(device === null){
+      throw new AppExcepiton('Device ID does not exist', 404);
+    }
+
+    if(device.userId !== null){
+      throw new AppExcepiton('Device is already linked', 409);
+    }
+
+    const deviceAssociation: IDeviceWithoutPassword = await this.deviceRepository.updateDeviceField("id", deviceId, "userId", userId);
+
+    delete deviceAssociation.password;
+
+    return deviceAssociation;
+  }
+
+  public async auth(id: string, password: string, url: string ): Promise<any>{
+    const device = await this.deviceRepository.filterDeviceById(id);
+    
+    if(!device){
+        throw new AppExcepiton('Device ID does not exist', '4.04', 0x131);
+    }
+    
+    const passwordMatched = await compare(password, device.password);
+
+    if(!passwordMatched)
+        throw new AppExcepiton('Incorrect password', '4.01', 0x132);
+
+    const jwt_deviceToken = tokenConfig.jwt_deviceToken;
+    const sessionToken = await TokenProvider.generateToken(jwt_deviceToken.secret!, device.id, jwt_deviceToken.expiresIn);
+
+    const refreshDeviceToken = await this.generateDeviceToken.createRefreshToken(device.id);
+
+    return { message: "Authentication done successfully", url, sessionToken, refreshDeviceToken, responseCode: 0x00 };
+  }
+
+  public async verifyAuthToken(token: string): Promise<any>{
+    try {
+      const jwt_deviceToken = tokenConfig.jwt_deviceToken;
+      const validateToken: JwtPayload = verify(token, jwt_deviceToken.secret!) as JwtPayload;
+
+      if(!validateToken.sub)
+          throw new AppExcepiton('There is no id available in the received token', '4.04', 0x130);
+      
+      return { message:"Token validated successfully", validateToken, responseCode: 0x01 };
+    } catch {
+      throw new AppExcepiton('Invalid token', '4.06', 0x129);
+    }
+  }
+}
+
+export default new DeviceService();

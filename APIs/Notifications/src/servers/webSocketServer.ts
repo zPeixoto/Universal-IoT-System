@@ -35,7 +35,7 @@ class WebSocketServer{
         this.connectedUsers[user_id] = socket.id;
         console.log(this.connectedUsers);
   
-        const notifications = await filterNotification.inLast_X_Hours(inLast);
+        const notifications = await filterNotification.inLast_X_Hours(user_id, inLast);
         socket.send({ notifications: notifications, unixTimeStamp: Date.now().toString() })
   
         socket.on('disconnect', () => {
