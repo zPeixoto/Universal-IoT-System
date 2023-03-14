@@ -8,6 +8,7 @@ const routes = Router();
 
 const uploadDeviceController = new UploadDeviceController();
 
+// User Authenticated
 routes.use(ensureUserAuthenticated);
 routes.post('/upload/device/', multer().array('file'), uploadDeviceController.uploadToDevice);
 

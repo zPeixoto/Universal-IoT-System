@@ -171081,3 +171081,25 @@ device_id: 0x4016
 SET FLASH PARAMS
 Wrote 32768 bytes at 0x00001000 in 0.5 seconds (504.1 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 0.2 seconds (543.9 kbit/s)...Hash of data verified.Wrote 1146880 bytes at 0x00010000 in 17.7 seconds (518.6 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00270000 in 0.2 seconds (541.6 kbit/s)...Hash of data verified.Wrote 1622016 bytes at 0x00274000 in 24.3 seconds (533.8 kbit/s)...Hash of data verified.
 Leaving...com closed
+set STOP FLG: True CONNECT BAUD: 115200
+com port closedset state: ESP_DL_SYNC
+serial port opened
+-----------
+baud:115200
+root baud:115200
+-------------
+===============BAUD : 115200===============CALL DEVICE SYNC
+connecting...
+chip sync ok
+mac l: 0xa4108528L
+mac h: 0xa030ae
+crc_cal: 160
+crc_read: 160
+crc_test: 0
+ESP32 MAC CRC OK
+get mac res: 1
+get flash id : 0x001640c8manufacturer_id: 0xc8
+device_id: 0x4016
+SET FLASH PARAMS
+Wrote 32768 bytes at 0x00001000 in 0.5 seconds (507.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00008000 in 0.2 seconds (543.9 kbit/s)...Hash of data verified.Wrote 1146880 bytes at 0x00010000 in 17.6 seconds (521.0 kbit/s)...Hash of data verified.Wrote 16384 bytes at 0x00270000 in 0.2 seconds (539.4 kbit/s)...Hash of data verified.Wrote 1622016 bytes at 0x00274000 in 24.2 seconds (535.9 kbit/s)...Hash of data verified.
+Leaving...com closed

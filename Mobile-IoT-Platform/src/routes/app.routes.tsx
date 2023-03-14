@@ -4,7 +4,6 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import TabNavigator from '../components/TabNavigator';
-import { NOTIFICATIONS_API } from "react-native-dotenv";
 import Profile from '../pages/Profile';
 import Devices from '../pages/Devices';
 import AddDevices from '../pages/AddDevices';
@@ -16,8 +15,8 @@ import LoadCodeDeviceNavigator from '../pages/LoadCodeDevice';
 import ViewDataNavigator from '../pages/ViewData';
 import { Context as NotificationContext } from '../context/NotificationContext';
 import { Context as UserContext } from '../context/UserContext';
-import socketIO from 'socket.io-client';
 import soundEffectsUtils from '../utils/soundEffectsUtils';
+import { socketCon, socket } from '../utils/webSocketConnection';
 
 const HomeStack = createStackNavigator();
 
@@ -43,24 +42,20 @@ const Tab = createBottomTabNavigator();
 
 const AppRoutes = () =>{
 
-  const { state: stateNotification , getNotificationsWebSocket } = useContext(NotificationContext);
+  const { state: stateNotification , getNotificationsWebSocket, socketConnection } = useContext(NotificationContext);
   const { state: stateUser } = useContext(UserContext);
 
-  const socket = useMemo(() => socketIO(NOTIFICATIONS_API, {
-    query: {
-      user_id: stateUser.user_id,
-      inlast: "48"
-    }
-  }), []);
+  useMemo(() => socketCon(stateUser.user_id), []); // Executa só uma vez
 
   useEffect(() => {
     (async () => {
+      await socketConnection(socket);
+
       socket.on('message', async ({ notifications, unixTimeStamp }) => {
         await getNotificationsWebSocket(notifications, unixTimeStamp)
         .then(soundEffectsUtils.play("notify.mp3"));
-
       });
-      socket.on('notification', async ({ notifications, unixTimeStamp }) => {
+      socket.on('newNotification', async ({ notifications, unixTimeStamp }) => {
         await getNotificationsWebSocket(notifications, unixTimeStamp)
         .then(soundEffectsUtils.play("notify.mp3"))
       })})();
@@ -93,7 +88,8 @@ const AppRoutes = () =>{
     }}/>
 
     <Tab.Screen name="NotificationNavigator" component={NotificationNavigator} options={{
-      tabBarIcon: ({ focused }) => <TabNavigator text="NOTIF" icon="bell" countNotification={stateNotification.notificationsUnread} isFocused={focused} />
+      tabBarIcon: ({ focused }) => <TabNavigator text="NOTIF" icon="bell" countNotification={stateNotification.notificationsUnread} isFocused={focused} />,
+      unmountOnBlur: true
     }}/>
   </Tab.Navigator>
 )};

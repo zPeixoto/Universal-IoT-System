@@ -9,7 +9,7 @@ import {
   Header
 } from './styles';
 
-import deviceImg from '../../assets/device.jpg';
+import deviceImg from '../../assets/device.png';
 import WifiManager from "react-native-wifi-reborn";
 
 const AddDevices = ({ navigation } : { navigation: any }) => {

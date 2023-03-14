@@ -13,8 +13,6 @@ import {
   Container,
   CreateAccountButton,
   CreateAccountButtonText,
-  ForgotPassword,
-  ForgotPasswordText,
   Title,
   ErrorMessage,
 } from './styles';
@@ -65,9 +63,6 @@ const SignIn = ({ navigation } : { navigation: any }) => {
           {state.passwordError ? <ErrorMessage>{state.passwordError}</ErrorMessage> : null}
           <Button text="Iniciar sessão" onPress={() => signin({ email, password })} />
           {state.errorMessage ? alert(state.errorMessage) : null}
-          <ForgotPassword onPress={() => {}}>
-            <ForgotPasswordText>Não sabe a sua senha?</ForgotPasswordText>
-          </ForgotPassword>
         </Container>
       </ScrollView>
 

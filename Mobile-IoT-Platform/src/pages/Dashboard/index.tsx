@@ -17,7 +17,7 @@ const Dashboard = ({ navigation } : { navigation: any }) => {
     <>
       <Container>
         <UserAvatarButton onPress={() => {}}>
-          <UserAvatar source={{ uri: `${state.avatar_url }`}} />
+          <UserAvatar source={{ uri: `${ state.avatar_url }`}} />
         </UserAvatarButton>
         <Title>Olá {state.user_name}</Title>
 

@@ -38,8 +38,8 @@ export const DeviceList = styled.FlatList`
 `;
 
 export const DeviceImage = styled.Image`
-  width: 60px;
-  height: 88px;
+  width: 85px;
+  height: 85px;
 `;
 
 

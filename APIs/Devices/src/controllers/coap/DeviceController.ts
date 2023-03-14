@@ -34,6 +34,20 @@ class DeviceController{
             }else{ // Autenticação sem token de autenticação
                 try {
                     const msg = await ReadDeviceService.auth(data.id, data.password!, req.url);
+
+                    if(data.associationToken){
+                        const { validateToken } = await ReadDeviceService.verifyAssocitionToken(data.associationToken);
+                        const userId = validateToken.sub;
+
+                        await ReadDeviceService.linkDevice(data.id, userId);
+
+                        res.write(JSON.stringify({
+                            ...msg,
+                            deviceAssociation: userId,
+                            url: req.url
+                        }));
+                    }
+
                     res.write(JSON.stringify({
                         ...msg,
                         url: req.url
@@ -47,16 +61,6 @@ class DeviceController{
                     }
                 }
             }
-        }
-    }
-
-    public async execAssociation(req: IncomingMessage, res: OutgoingMessage) {
-        if (req.headers['Observe'] !== 0){
-            const error = new AppExcepiton('The current route needs the observe header equal to 0', '4.02');
-            res.statusCode = error.statusCode as string;
-            res.end(JSON.stringify({ message: error.message }));
-        }else{
-
         }
     }
     

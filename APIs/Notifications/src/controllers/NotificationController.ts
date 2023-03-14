@@ -14,9 +14,11 @@ export default class NotificationController {
     
     const socketID = request.connectedUsers[notification.recipient_id];
     
+    console.log(socketID)
+
     if(socketID){
-      request.io!.to(socketID).emit('notification', {notifications: [notification], unixTimeStamp: Date.now().toString()})
-      console.log([notification])
+      request.io!.to(socketID).emit('newNotification', {notifications: [notification], unixTimeStamp: Date.now().toString()})
+      console.log([notification]);
     }
 
     return response.status(201).json(notification);

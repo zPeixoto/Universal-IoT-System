@@ -17,4 +17,9 @@ export default {
     secret: process.env.USER_SESSION_SECRET,
     expiresIn: '1d',
   },
+
+  jwt_deviceAssociationToken: {
+    secret: process.env.DEVICE_ASSOCIATION_SECRET,
+    expiresIn: '2m',
+  }
 }

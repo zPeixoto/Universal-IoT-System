@@ -16,16 +16,6 @@ export const Title = styled.Text`
   margin: 24px 0 24px;
 `;
 
-export const ForgotPassword = styled.TouchableOpacity`
-  margin-top: 24px;
-`;
-
-export const ForgotPasswordText = styled.Text`
-  color: #111;
-  font-size: 16px;
-  font-family: 'RobotoSlab-Regular';
-`;
-
 export const CreateAccountButton = styled.TouchableOpacity`
   position: absolute;
   left: 0;

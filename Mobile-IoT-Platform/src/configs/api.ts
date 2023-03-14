@@ -2,7 +2,7 @@ import axios from 'axios';
 import { USERS_API, DATA_EXCHANGE_API, NOTIFICATIONS_API, SLAVE_UPLOAD_API, DEVICES_API } from "react-native-dotenv"
 
 export const usersAPI = axios.create({
-  baseURL: USERS_API,
+  baseURL: USERS_API
 });
 
 export const notificationsAPI = axios.create({

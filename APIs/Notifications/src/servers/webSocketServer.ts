@@ -3,6 +3,7 @@ import { Server } from 'socket.io';
 import { ISocketParamsRequest } from '@interfaces/index';
 import httpServer from 'http';
 import { filterNotificationService as filterNotification } from '@services/FilterNotificationService';
+import { updateNotificationService as updateNotification } from '@services/UpdateNotificationService';
 
 class WebSocketServer{
 
@@ -37,9 +38,14 @@ class WebSocketServer{
   
         const notifications = await filterNotification.inLast_X_Hours(user_id, inLast);
         socket.send({ notifications: notifications, unixTimeStamp: Date.now().toString() })
+
+        socket.on('read', async (notificationId: string) => {
+          const notifications = await updateNotification.exec({ id: notificationId, readField: true });
+          socket.send({ notifications: notifications })
+        });
   
         socket.on('disconnect', () => {
-          console.log("Desconectou-se");
+          console.log("Desconectou-se -> " + this.connectedUsers[user_id]);
           delete this.connectedUsers[user_id];
         });
       } catch (error) {
@@ -50,8 +56,3 @@ class WebSocketServer{
 }
 
 export default WebSocketServer;
-
-
-
-
-

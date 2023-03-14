@@ -2,7 +2,7 @@ import styled from 'styled-components/native';
 import { Platform } from 'react-native';
 
 export const Container = styled.View`
-  margin-top: 50px;
+  margin-top: 120px;
   flex: 1;
   justify-content: center;
   padding: 0 30px ${Platform.OS === 'android' ? 150 : 40}px;
@@ -17,13 +17,13 @@ export const Title = styled.Text`
   text-align: center;
 `;
 
-export const UserAvatarButton = styled.TouchableOpacity`
-  margin-top: 32px;
-`;
+export const UserAvatarButton = styled.TouchableOpacity``;
 
 export const UserAvatar = styled.Image`
-  width: 150px;
-  height: 150px;
+  width: 140px;
+  height: 140px;
+  margin-top: 32px;
+  margin-bottom: 10px;
   border-radius: 98px;
   align-self: center;
 `;

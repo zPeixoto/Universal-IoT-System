@@ -280,7 +280,6 @@ void start_WIFI_MODE_APSTA(const char *ssid, const char *password){
   WiFi.begin();
 }
 
-
 unsigned char flash_get_status(void) {
   unsigned char c;
 
@@ -696,7 +695,7 @@ void handleBody_connection(AsyncWebServerRequest *request, uint8_t *data, size_t
   spiffs0_doc["deviceAssociationToken"] = packageHTTP_doc["deviceAssociationToken"];
 
   if(begin_WIFI_MODE_STA(packageHTTP_doc["ssid"], packageHTTP_doc["password"])){
-    sprintf(package, "{'id':'%s','password':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>());
+    sprintf(package, "{'id':'%s','password':'%s', 'deviceAssociationToken': '%s'}", spiffs0_doc["deviceID"].as<const char*>(), spiffs0_doc["devicePass"].as<const char*>(), spiffs0_doc["deviceAssociationToken"].as<const char*>());
     coap.observe(ip, CoAP_CON_PORT, "connection_device", package, strlen(package));
 
     previousTime = millis();
@@ -886,7 +885,7 @@ void setup() {
   dnsServer.setErrorReplyCode(DNSReplyCode::ServerFailure);
   dnsServer.start(DNS_PORT, DNS_URL, local_IP);
 
-  // Registo de Device
+  // Autenticação do dispositivo
   if(spiffs0_doc["ssid"] != ""){
     if(start_WIFI_MODE_STA(spiffs0_doc["ssid"], spiffs0_doc["password"])){
       if(spiffs0_doc["deviceSessionToken"] != ""){  // Com token de autenticação
@@ -934,15 +933,15 @@ void loop() {
   }
   
   // EVENT SERIAL SLAVE -> MASTER
-  // if (stringComplete) {
-  //   sprintf(package, "{'deviceId':'%s','content':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), inputSerial);
+  if (stringComplete) {
+    sprintf(package, "{'deviceId':'%s','content':'%s'}", spiffs0_doc["deviceID"].as<const char*>(), inputSerial);
   
-  //   Serial.println(package);
-  //   coap.post(ip, CoAP_DATA_PORT, "data_exchange_device-to-user", package, strlen(package));
+    Serial.println(package);
+    coap.post(ip, CoAP_DATA_PORT, "data_exchange_device-to-user", package, strlen(package));
 
-  //   inputSerial[0] = '\0';
-  //   stringComplete = false;
-  // }
+    inputSerial[0] = '\0';
+    stringComplete = false;
+  }
   
   previousTimeinLoop = millis();
 

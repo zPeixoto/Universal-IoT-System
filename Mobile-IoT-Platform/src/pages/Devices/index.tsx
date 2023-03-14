@@ -23,7 +23,7 @@ import {
   ModalContainer
 } from './styles';
 
-import deviceImg from '../../assets/device.jpg';
+import deviceImg from '../../assets/device.png';
 
 const Devices = ({ navigation } : { navigation: any }) => {
   const [ isLoading, setIsLoading ] = useState(true);

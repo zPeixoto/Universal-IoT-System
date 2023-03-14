@@ -7,16 +7,26 @@ import notificationsUtils from '../utils/notificationsUtils';
 // Função Reducer
 const notificationReducer = (state: any, action: any) => {
 	switch (action.type) {
-	case 'add_error':
-		return { ...state, errorMessage: action.payload };
-  case 'clear_error_message':
-    return { ...state, errorMessage: "" };
-  case 'notifications':
-    return { ...state, notifications: [ ...state.notifications,...action.notifications], notificationsUnread: action.notificationsUnread + state.notificationsUnread };
-	default:
-		return state;
+    case 'add_error':
+      return { ...state, errorMessage: action.payload };
+    case 'clear_error_message':
+      return { ...state, errorMessage: "" };
+    case 'notifications':
+      return { ...state, notifications: [ ...state.notifications,...action.notifications], notificationsUnread: action.notificationsUnread + state.notificationsUnread };
+    case 'socket_connection':
+      return { ...state, socketServer: action.socketServer };
+    default:
+      return state;
 	}
 };
+
+const socketConnection = (dispatch: any) => async (socket) => {
+  try {
+    dispatch({ type: 'socket_connection', socketServer: socket });
+  } catch (error) {
+    dispatch({ type: 'add_error', payload: 'Error connecting server' });
+  }
+}
 
 // notifications
 const getNotificationsHTTP = (dispatch: any) => async () => {
@@ -46,6 +56,6 @@ const getNotificationsWebSocket = (dispatch: any) => async (notificationsObj: ob
 
 export const { Provider, Context } = createDataContext(
   notificationReducer,
-	{ getNotificationsWebSocket },
-	{ errorMessage: '', notifications: [], notificationsUnread: 0},
+  { socketConnection, getNotificationsHTTP, getNotificationsWebSocket },
+  { errorMessage: '', notifications: [], notificationsUnread: 0},
 );

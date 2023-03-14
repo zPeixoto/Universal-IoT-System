@@ -14,6 +14,14 @@ export default function ensureAuthenticated(jwt_tokenSecret: string[], client: s
     const authHeader = request.headers.authorization;
 
     if (!authHeader) {
+      if(client.includes("localhost")){
+        const ip = request.headers['x-forwarded-for'] || request.socket.remoteAddress;
+  
+        if (ip === '127.0.0.1' || ip === '::ffff:127.0.0.1' || ip === '::1' || ip === 'localhost') {
+          return next();
+        }
+      }
+
       throw new AppExcepiton(`This endpoint is only authorized for authenticated ${client}`, 401);
     }
   

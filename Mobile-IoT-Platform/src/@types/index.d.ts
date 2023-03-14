@@ -1,4 +1,5 @@
 declare module '*.jpg';
+declare module '*.png';
 
 declare module 'react-native-dotenv' {
   export const USERS_API: string;

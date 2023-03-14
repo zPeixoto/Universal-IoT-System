@@ -7,6 +7,9 @@ import { userSchemaSignIn } from '../validations/UserValidation';
 import { userSchemaProfile } from '../validations/UserValidation';
 
 import getValidationError from '../utils/getValidationErrors';
+import { USERS_API } from 'react-native-dotenv';
+import axios from 'axios';
+
 
 // Função Reducer
 const userReducer = (state: any, action: any) => {
@@ -83,9 +86,9 @@ const signup = (dispatch: any) =>
 		//await AsyncStorage.setItem('session_token', response.data.userToken);
 		//dispatch({ type: 'user_data', session_token: "" });
 	} catch (err) {
-		console.log(err.response.data);
+		console.log(err.response);
     console.log(err.message);
-		dispatch({ type: 'add_error', payload: 'Something went wrong with sign up' });
+		dispatch({ type: 'add_error', payload: 'Um erro foi detetado no seu registo. Tente novamente.' });
 	}
 };
 
@@ -102,6 +105,7 @@ const signin = (dispatch: any) =>
   }
 
 	try {
+
 		const response = await usersAPI.post(
 			'/sessions',
 			{ email, password },
@@ -119,8 +123,9 @@ const signin = (dispatch: any) =>
                 avatar_url: response.data.user.avatar_url, session_token: response.data.userToken, refresh_token: response.data.refreshUserToken });
 
 	} catch (err) {
-    console.log(err.response.data);
-		dispatch({ type: 'add_error', payload: 'Something went wrong with sign in' });
+    console.log(err.response);
+    console.log(err.message);
+		dispatch({ type: 'add_error', payload: 'Um erro foi detetado no seu login. Verifique se inseriu corretamente o e-mail e a senha.' });
 	}
 };
 
@@ -137,7 +142,6 @@ const signout = (dispatch: any) => async () => {
 
 // profileUpdate
 const profile = (dispatch: any) => async ({ name, email, password, newPassword, confirmPassword, sessionToken }: { name: string, email: string, password: string, newPassword: string, confirmPassword: string, sessionToken: string }) => {
-
 	try {
 		const response = await usersAPI.put(
 			'/profile',
@@ -151,8 +155,8 @@ const profile = (dispatch: any) => async ({ name, email, password, newPassword, 
 
     dispatch({ type: 'profileUpdate', user_name: response.data.user.name, user_email:response.data.user.email, avatar_url: response.data.user.avatar_url });
 	} catch (err) {
-    console.log(err.response.data)
-		dispatch({ type: 'add_error', payload: 'Something went wrong with sign in' });
+    console.log(err.response)
+		dispatch({ type: 'add_error', payload: 'Um erro foi detetado durante o processo de alteração dos seus dados. Tente novamente.' });
 	}
 };
 
@@ -171,7 +175,7 @@ const updateAvatar = (dispatch: any) => async ({ image, sessionToken }: { image:
   }
 
   const data = new FormData()
-  console.log(image);
+
   data.append('avatar', {
     type: image.mime,
     name: nameImage,
@@ -182,15 +186,15 @@ const updateAvatar = (dispatch: any) => async ({ image, sessionToken }: { image:
 		const response = await usersAPI.patch(
 			'/profile/avatar',
 			data,
-			{ headers: { 'Authorization': `Bearer ${sessionToken}` } },
+			{ headers: { 'Authorization': `Bearer ${sessionToken}`, 'Content-Type':'multipart/form-data' } },
 		);
 
     await AsyncStorage.setItem('avatar_url', response.data.user.avatar_url);
 
     dispatch({ type: 'profileUpdate', user_name: response.data.user.name, user_email:response.data.user.email, avatar_url: response.data.user.avatar_url });
 	} catch (err) {
-    console.log(err.response.data)
-		dispatch({ type: 'add_error', payload: 'Something went wrong with sign in' });
+    console.log(err.response)
+		dispatch({ type: 'add_error', payload: 'Um erro foi detetado durante o processo de alteração dos seus dados. Tente novamente.' });
 	}
 };
 
@@ -243,7 +247,7 @@ const getTokenAssociation = (dispatch: any) => async (refreshToken: string) => {
 
     dispatch({ type: 'refreshToken', refresh_token: response.data});
 	} catch (err) {
-    console.log(err.response.data);
+    console.log(err.response);
 		dispatch({ type: 'error', payload: err.response.data.message });
 	}
 };

@@ -157,6 +157,20 @@ class DeviceService {
       throw new AppExcepiton('Invalid token', '4.06', 0x129);
     }
   }
+
+  public async verifyAssocitionToken(token: string): Promise<any>{
+    try {
+      const jwt_deviceAssociationToken = tokenConfig.jwt_deviceAssociationToken;
+      const validateToken: JwtPayload = verify(token, jwt_deviceAssociationToken.secret!) as JwtPayload;
+
+      if(!validateToken.sub)
+          throw new AppExcepiton('There is no id available in the received token', '4.04', 0x130);
+      
+      return { message:"Token validated successfully", validateToken, responseCode: 0x01 };
+    } catch {
+      throw new AppExcepiton('Invalid association token', '4.06', 0x129);
+    }
+  }
 }
 
 export default new DeviceService();

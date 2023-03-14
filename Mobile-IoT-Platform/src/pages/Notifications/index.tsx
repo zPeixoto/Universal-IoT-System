@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext } from 'react';
 import notiticationsUtils from '../../utils/notificationsUtils';
 import Component from '../../components/NewNotificationAlert';
 
@@ -18,7 +18,8 @@ import {
   TimeValue
 } from './styles';
 
-import { FlatList } from 'react-native';
+import { socketCon, socket } from '../../utils/webSocketConnection';
+import { Context as UserContext } from '../../context/UserContext';
 
 export interface Notification {
   id: string;
@@ -26,22 +27,24 @@ export interface Notification {
   avatar_url: string;
 }
 
-const Notifications = ({ navigation } : { navigation: any }) => {
+const Notifications = () => {
   const { state } = useContext(NotificationContext);
-  const listRef = useRef<FlatList>(null);
+  const { state: stateUser } = useContext(UserContext);
 
-  const onViewableItemsChanged = ({ viewableItems, changed }) => {
-    console.log(viewableItems);
-    //console.log(changed);
-  }
+  socketCon(stateUser.user_id);
 
-  const onViewableItemsChangedRef = React.useRef(({ viewableItems, changed })=> {
-    console.log(viewableItems)
-    // Use viewable items in state or as intended
-  })
+  const onViewableItemsChangedRef = React.useRef(({ viewableItems, changed }) => {
+    for (const key of viewableItems) {
+      if(key["item"]["read"] === false){
+        socket.emit("read", key["item"]["id"]);
+        key["item"]["read"] = true
+        --state.notificationsUnread;
+      }
+    }
+  });
 
   const viewConfigRef = React.useRef({
-    waitForInteraction: true,
+    waitForInteraction: false,
     minimumViewTime: 500,
     itemVisiblePercentThreshold: 75
   })
@@ -54,17 +57,20 @@ const Notifications = ({ navigation } : { navigation: any }) => {
         </Header>
         <NotificationList
           data={state.notifications.sort((a: object, b: object) => b.createdAtSincSystem - a.createdAtSincSystem )}
-          viewabilityConfig={viewConfigRef.current} onViewableItemsChanged={onViewableItemsChangedRef.current}
-          ref={listRef}
-          onLayout={() => { listRef != null ? listRef.current?.recordInteraction() : null }}
+          viewabilityConfig={viewConfigRef.current} onViewableItemsChanged={onViewableItemsChangedRef.current} ref={ref => { this.list = ref; }}
+          onLayout={() => {
+            if (this.list != null) {
+              //Need this for initial widget lazy render
+              this.list.recordInteraction();
+            }
+          }}
           keyExtractor={notification => notification.id} renderItem={({ item: notification }) => {
 
           let notificationStyle = notiticationsUtils.getNotificationStyleParams(notification.notificationType);
 
           return(
-
             <NotificationContainer borderColor={notificationStyle.notificationBoxBorderColor} backgroundColor={notificationStyle.notificationBoxColor}>
-              <Component colorNotification={notificationStyle.notificationIconColor}/>
+              { notification.read == false ? <Component colorNotification={notificationStyle.notificationIconColor}/> : null }
               <Icon name={notificationStyle.notificationIcon} color={notificationStyle.notificationIconColor}/>
               <InfoContainer>
                 <HeaderContainer>
@@ -74,7 +80,6 @@ const Notifications = ({ navigation } : { navigation: any }) => {
                 <Content>{notification.content}</Content>
               </InfoContainer>
             </NotificationContainer>
-
           )}}
         />
       </Container>

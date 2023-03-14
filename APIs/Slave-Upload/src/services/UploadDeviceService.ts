@@ -31,7 +31,6 @@ class UploadDeviceService {
 
     const language_available = process.env.FIRMWARE_LANG_AVAILABLE?.split(';');
 
-
     //if(!language_available?.filter(element => element === firmwareLanguage).length)
       
     switch (firmwareLanguage) {
@@ -79,7 +78,10 @@ class UploadDeviceService {
       default:
         throw new AppException('Invalid firmware language.', 400);
     }
-    
+
+    const jwt_apiToken = tokenConfig.jwt_apiToken;
+    const apiToken = await TokenProvider.generateToken(jwt_apiToken.secret!, "Slave-Upload API", jwt_apiToken.expiresIn);
+
     // Verifica se o Device Id existe.
     try {      
       response = await devicesAPI.get(
@@ -87,7 +89,7 @@ class UploadDeviceService {
         {
           headers: {
             'Content-Type': 'application/json',
-            // 'Authorization': 'Bearer '+ sessionToken
+            'Authorization': 'Bearer '+ apiToken
           },
           validateStatus: () => true
         }
@@ -100,8 +102,6 @@ class UploadDeviceService {
     if(response.data.userId !== userId)
       throw new AppException('This device is not associated with this user', 409);
   
-    const jwt_apiToken = tokenConfig.jwt_apiToken;
-    const apiToken = await TokenProvider.generateToken(jwt_apiToken.secret!, "Slave-Upload API", jwt_apiToken.expiresIn);
 
     // Verifica se o Device Id está online.
     try {      
