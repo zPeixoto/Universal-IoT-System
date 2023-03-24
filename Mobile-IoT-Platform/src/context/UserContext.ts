@@ -7,9 +7,6 @@ import { userSchemaSignIn } from '../validations/UserValidation';
 import { userSchemaProfile } from '../validations/UserValidation';
 
 import getValidationError from '../utils/getValidationErrors';
-import { USERS_API } from 'react-native-dotenv';
-import axios from 'axios';
-
 
 // Função Reducer
 const userReducer = (state: any, action: any) => {
@@ -105,7 +102,6 @@ const signin = (dispatch: any) =>
   }
 
 	try {
-
 		const response = await usersAPI.post(
 			'/sessions',
 			{ email, password },
@@ -140,7 +136,7 @@ const signout = (dispatch: any) => async () => {
   dispatch({ type: 'signout' });
 };
 
-// profileUpdate
+// profile Update
 const profile = (dispatch: any) => async ({ name, email, password, newPassword, confirmPassword, sessionToken }: { name: string, email: string, password: string, newPassword: string, confirmPassword: string, sessionToken: string }) => {
 	try {
 		const response = await usersAPI.put(
@@ -153,7 +149,7 @@ const profile = (dispatch: any) => async ({ name, email, password, newPassword, 
     await AsyncStorage.setItem('user_name', response.data.user.name);
     await AsyncStorage.setItem('user_email', response.data.user.email);
 
-    dispatch({ type: 'profileUpdate', user_name: response.data.user.name, user_email:response.data.user.email, avatar_url: response.data.user.avatar_url });
+    dispatch({ type: 'profileUpdate', user_name: response.data.user.name, user_email: response.data.user.email, avatar_url: response.data.user.avatar_url });
 	} catch (err) {
     console.log(err.response)
 		dispatch({ type: 'add_error', payload: 'Um erro foi detetado durante o processo de alteração dos seus dados. Tente novamente.' });
@@ -204,8 +200,8 @@ const profileValidationData = (dispatch: any) => async ({ name, email, newPasswo
   try {
 
     const userValidation = await userSchemaProfile.validate({ name, email, newPassword, confirmPassword}, {abortEarly: false});
-    return userValidation;
 
+    return userValidation;
   } catch (error) {
     if(error instanceof Yup.ValidationError){
       const errors = getValidationError(error);

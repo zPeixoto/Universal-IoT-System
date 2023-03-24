@@ -29,22 +29,6 @@ const socketConnection = (dispatch: any) => async (socket) => {
 }
 
 // notifications
-const getNotificationsHTTP = (dispatch: any) => async () => {
-	try {
-		const response = await notificationsAPI.get(
-			'/filter/lasthours/48',
-			{
-        headers: { 'Content-Type': 'application/json' }
-      },
-		);
-
-    dispatch({ type: 'notifications', notifications: await notificationsUtils.syncTime(response.data, response.headers["x-unixtime-server"]), notificationsUnread: await notifications.unread(response.data) });
-	} catch (err) {
-    console.log(err.response.data)
-		dispatch({ type: 'add_error', payload: 'Something went wrong with sign in' });
-	}
-};
-
 const getNotificationsWebSocket = (dispatch: any) => async (notificationsObj: object[], unixtimeServer: string) => {
 	try {
     dispatch({ type: 'notifications', notifications: await notificationsUtils.syncTime(notificationsObj, unixtimeServer), notificationsUnread: await notifications.unread(notificationsObj)});
@@ -56,6 +40,6 @@ const getNotificationsWebSocket = (dispatch: any) => async (notificationsObj: ob
 
 export const { Provider, Context } = createDataContext(
   notificationReducer,
-  { socketConnection, getNotificationsHTTP, getNotificationsWebSocket },
+  { socketConnection, getNotificationsWebSocket },
   { errorMessage: '', notifications: [], notificationsUnread: 0},
 );

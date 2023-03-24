@@ -58,7 +58,7 @@ const ViewData = () => {
   return(
     <Container>
       <Header>
-        <Title>Visualização dos dados</Title>
+        <Title>Monitor de dados</Title>
       </Header>
       <Dropdown
       style={[styles.container, styles.dropdown, { opacity: 0.5  }, isFocus && { borderColor: '#0009', borderWidth: 1 }]}

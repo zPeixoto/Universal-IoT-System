@@ -56,7 +56,7 @@ const LoadCodeDevice = (props: any) => {
   return (
     <Container>
       <Header>
-        <ProgramTitle>Upload Firmware</ProgramTitle>
+        <ProgramTitle>Carregar Firmware</ProgramTitle>
       </Header>
       <Dropdown
         style={[styles.container, styles.dropdown, optionsStatus && { opacity: 0.5  }, isFocus && { borderColor: '#0009', borderWidth: 1 }]}

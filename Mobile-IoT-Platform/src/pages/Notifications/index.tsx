@@ -36,7 +36,7 @@ const Notifications = () => {
   const onViewableItemsChangedRef = React.useRef(({ viewableItems, changed }) => {
     for (const key of viewableItems) {
       if(key["item"]["read"] === false){
-        socket.emit("read", key["item"]["id"]);
+        socket.emit("update/read_field", key["item"]["id"]);
         key["item"]["read"] = true
         --state.notificationsUnread;
       }

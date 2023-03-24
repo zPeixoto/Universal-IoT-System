@@ -66,15 +66,6 @@ const Devices = ({ navigation } : { navigation: any }) => {
 
   // 3º - Testar Serial device -> user (1º) e user -> device (2º)
 
-  // useEffect(() => {
-
-  // },[userContext.state.session_token])
-
-  // Apagar?
-  // const submitProfile = (deviceId: any, session_token: any) => {
-  //   deviceContext.unlinkDevice(deviceId, session_token) ? setShowModal(true) : null;
-  // }
-
   if(isLoading){
     return <Loading/>;
   }
@@ -87,10 +78,10 @@ const Devices = ({ navigation } : { navigation: any }) => {
           <Title>Tem a certeza que deseja desassociar este dispositivo à sua conta?</Title>
           <ButtonContainer>
             <Button style={{width: 120}} text="Sim" onPress={() => {
-              deviceContext.unlinkDevice(device.id, userContext.state.session_token)
-              setShowModal(false);
+                deviceContext.unlinkDevice(device.id, userContext.state.session_token);
+                setShowModal(false);
               }} />
-            <Button style={{width: 120}} text="Cancelar" onPress={() => { setShowModal(false); }} />
+            <Button style={{width: 120}} text="Cancelar" onPress={() => { setShowModal(false); }}/>
           </ButtonContainer>
         </ModalContainer>
       </ModalBackground>

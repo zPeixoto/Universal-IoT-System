@@ -80,7 +80,7 @@ const AddDevices = ({ navigation } : { navigation: any }) => {
             deviceSSID_Selected: device.SSID
           })
         }}>
-          <DeviceImage style={{height: (height-300) / 2, width: (width-130) / 2}} source={deviceImg}/>
+          <DeviceImage style={{height: height-480, width: width-180}} source={deviceImg}/>
           <Text>{device.SSID}</Text>
         </DeviceContainer>
       )}/>

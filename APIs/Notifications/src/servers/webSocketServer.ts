@@ -39,7 +39,7 @@ class WebSocketServer{
         const notifications = await filterNotification.inLast_X_Hours(user_id, inLast);
         socket.send({ notifications: notifications, unixTimeStamp: Date.now().toString() })
 
-        socket.on('read', async (notificationId: string) => {
+        socket.on('update/read_field', async (notificationId: string) => {
           const notifications = await updateNotification.exec({ id: notificationId, readField: true });
           socket.send({ notifications: notifications })
         });

@@ -14,9 +14,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import WifiManager from "react-native-wifi-reborn";
 
 import { Context as UserContext } from '../../context/UserContext';
-import { deviceIP } from '../../services/devices';
-
-import { RefreshAssociationToken } from '../../utils/refreshTokenUtils';
+import { deviceIP } from '../../configs/devices';
 
 import { AxiosError } from 'axios';
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useContext } from 'react';
-import { StyleSheet, ScrollView, TextInput, Modal, View, TouchableOpacity } from 'react-native';
+import { StyleSheet, ScrollView, TextInput, Modal, View } from 'react-native';
 
 import ImagePicker from 'react-native-image-crop-picker';
 
@@ -59,60 +59,44 @@ const Profile = () => {
   }
 
   const submitProfile = ({ name, email, password, newPassword, confirmPassword, sessionToken } : { name: string, email: string, password: string, newPassword: string, confirmPassword: string, sessionToken: string }) => {
-    profile({ name, email, password, newPassword, confirmPassword, sessionToken }) ? setShowModalDataValidate(true) : null;
+    profile({ name, email, password, newPassword, confirmPassword, sessionToken }) ? setShowModalDataValidate(false) : alert("A alteração dos dados falhou. Tente novamente.");
   }
 
   const ModalPoupDataValidate = ({ visible }: { visible: boolean }) => {
     const [password, setPassword] = useState('');
 
     return(
-    <Modal statusBarTranslucent animationType="slide" transparent visible={visible}>
-      <View style={styles.modalBackGround}>
-        <View style={styles.modalContainer}>
-        <Title>Introduza a atual senha para confirmar as suas escolhas</Title>
-        <Input
-          secureTextEntry
-          name="old_password"
-          icon="lock"
-          returnKeyType="send"
-          value={password}
-          placeholder="Atual Senha"
-          onChangeText={(newval) => setPassword(newval)}
-          onSubmitEditing={() => {}}
-        />
-        <ButtonContainer>
-          <Button style={{width: 120}} text="Sim" onPress={() => {
-            submitProfile({ name, email, password, newPassword, confirmPassword, sessionToken: state.session_token })
-            setShowModalDataValidate(false);
-            }} />
-          <Button style={{width: 120}} text="Cancelar" onPress={() => { setShowModalDataValidate(false); }} />
-        </ButtonContainer>
+      <Modal statusBarTranslucent animationType="slide" transparent visible={visible}>
+        <View style={styles.modalBackGround}>
+          <View style={styles.modalContainer}>
+          <Title>Tem a certeza que deseja prosseguir com a ação</Title>
+          <ButtonContainer>
+            <Button style={{width: 120}} text="Sim" onPress={() => {
+              submitProfile({ name, email, password, newPassword, confirmPassword, sessionToken: state.session_token })
+              }} />
+            <Button style={{width: 120}} text="Cancelar" onPress={() => { setShowModalDataValidate(false); }} />
+          </ButtonContainer>
+          </View>
         </View>
-      </View>
-    </Modal>
+      </Modal>
     )
   }
 
   const ModalPoupSelectAvatar = ({ visible }: { visible: boolean }) => {
     return(
-    <Modal statusBarTranslucent animationType="slide" transparent visible={visible}>
-      <View style={styles.modalBackGround}>
-        <View style={styles.modalContainer}>
-        <Title>Selecione uma das opções:</Title>
-        <ButtonContainer style={{flexDirection: "column"}}>
-          <Button text="Carregar foto" onPress={() => handleLoadAvatar()}/>
-          <Button text="Tirar foto" onPress={() => handleTakePhoto()}/>
-          <Button text="Voltar" style={{backgroundColor: "#ebad00"}} onPress={() => setShowModalSelectAvatar(false)}/>
-        </ButtonContainer>
+      <Modal statusBarTranslucent animationType="slide" transparent visible={visible}>
+        <View style={styles.modalBackGround}>
+          <View style={styles.modalContainer}>
+          <Title>Selecione uma das opções:</Title>
+          <ButtonContainer style={{flexDirection: "column"}}>
+            <Button text="Carregar foto" onPress={() => handleLoadAvatar()}/>
+            <Button text="Tirar foto" onPress={() => handleTakePhoto()}/>
+            <Button text="Voltar" style={{backgroundColor: "#ebad00"}} onPress={() => setShowModalSelectAvatar(false)}/>
+          </ButtonContainer>
+          </View>
         </View>
-      </View>
-    </Modal>
+      </Modal>
     )
-  }
-
-
-  const validate = async () => {
-    await profileValidationData({ name, email, newPassword, confirmPassword }) ? setShowModalDataValidate(true) : null;
   }
 
   return (
@@ -140,6 +124,7 @@ const Profile = () => {
             isErrored={state.nameError}
           />
           {state.nameError ? <ErrorMessage>{state.nameError}</ErrorMessage> : null}
+
           <Input
             defaultValue={state.user_email}
             keyboardType="email-address"
@@ -179,11 +164,11 @@ const Profile = () => {
             onChangeText={(newval) => setConfirmPassword(newval)}
             value={confirmPassword}
             ref={confirmPasswordRef}
-            onSubmitEditing={() => profileValidationData({ name, email, newPassword, confirmPassword }) ? setShowModalDataValidate(true) : null }
+            onSubmitEditing={() => profileValidationData({ name, email, newPassword, confirmPassword }) ? setShowModalDataValidate(true) : alert("A validação dos dados falhou. Tente novamente.") }
             isErrored={state.passwordError}
          />
           {state.passwordError ? <ErrorMessage>{state.passwordError}</ErrorMessage> : null}
-          <Button text="Alterar dados" onPress={() => validate()}/>
+          <Button text="Alterar dados" onPress={() => profileValidationData({ name, email, newPassword, confirmPassword }) ? setShowModalDataValidate(true) : alert("A validação dos dados falhou. Tente novamente.")}/>
         </Container>
       </ScrollView>
     </>

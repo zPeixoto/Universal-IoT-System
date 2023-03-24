@@ -10,15 +10,12 @@ const notificationController = new NoficationController();
 
 // Localhost Authenticated
 routes.get('/filter', ensureClientAuthenticated([], "localhost"), notificationController.filterByTimeRange);
+routes.post('/update/read_field', ensureClientAuthenticated([], "localhost"), notificationController.updateReadField);
 routes.get('/filter/id/:recipient_id', ensureClientAuthenticated([], "localhost"), notificationController.filterByRecipientID); 
-
-// User Authenticated
-routes.get('/filter/lasthours/:last', ensureClientAuthenticated([tokenConfig.jwt_userToken.secret!], "users"), notificationController.filterInLast_X_Hours);
+routes.get('/filter/lasthours/:last', ensureClientAuthenticated([], "localhost"), notificationController.filterInLast_X_Hours);
 
 // Api and Localhost Authenticated
 routes.post('/create', ensureClientAuthenticated([tokenConfig.jwt_apiToken.secret!], "apis or localhost"), notificationController.create); // Used by Slave-upload
 
-// Api (Slave Upload) Authenticated
-routes.post('/update/read_field', ensureClientAuthenticated([tokenConfig.jwt_apiToken.secret!], "apis"), notificationController.updateReadField); // Not used by any api
 
 export default routes;
