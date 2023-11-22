@@ -14,7 +14,6 @@
 
 #define DNS_URL "www.connectivitycheck.gstatic.com"
 
-
 //SPI Flash constants
 #define SPISPEED 40000000
 #define CPU 32

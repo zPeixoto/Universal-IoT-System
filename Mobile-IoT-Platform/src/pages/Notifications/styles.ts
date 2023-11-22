@@ -53,7 +53,7 @@ export const Content = styled.Text`
 
 export const Icon = styled(FeatherIcon)`
   font-size: 45px;
-  margin-right: 18px;
+  margin-right: 14px;
 `;
 
 export const InfoContainer = styled.View`
@@ -80,4 +80,5 @@ export const TimeValue = styled.Text`
   color: #6b6b6b;
   font-weight: bold;
   font-size: 12px;
+  margin-left: 10px;
 `;

@@ -17,10 +17,9 @@ routes.post('/sessions', userController.createSession);
 // Users Routes
 routes.post('/users', userController.createUser);
 routes.post('/users/refresh_sessiontoken', userController.refreshSessionToken);
-routes.use(ensureUserAuthenticated);
-routes.post('/users/generate_associationtoken', userController.generateAssociationToken);
 
 // Profile (Estas rotas já são afetadas pelo middleware de autenticação acima)
+routes.use(ensureUserAuthenticated);
 routes.get('/profile', userController.showProfile);
 routes.put('/profile', userController.updateProfile);
 routes.patch('/profile/avatar', upload.single('avatar'), userController.updateAvatar);

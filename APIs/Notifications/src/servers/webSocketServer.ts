@@ -31,7 +31,7 @@ class WebSocketServer{
     this.io.on('connection', async (socket) => {
       try {
         const user_id = socket.handshake.query.user_id as string;
-        const inLast = socket.handshake.query.inlast as string
+        const inLast = socket.handshake.query.inlast as string;
         
         this.connectedUsers[user_id] = socket.id;
         console.log(this.connectedUsers);
@@ -41,7 +41,7 @@ class WebSocketServer{
 
         socket.on('update/read_field', async (notificationId: string) => {
           const notifications = await updateNotification.exec({ id: notificationId, readField: true });
-          socket.send({ notifications: notifications })
+          socket.send({ notifications: notifications });
         });
   
         socket.on('disconnect', () => {

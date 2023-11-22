@@ -136,12 +136,6 @@ class UserController{
 
     return response.status(200).json(refreshUserToken);
   }
-
-  public async generateAssociationToken(request: Request, response: Response): Promise<Response>{
-    const deviceAssociationToken = await new GenerateToken().generateDeviceAssociationToken(request.user.id);
-
-    return response.status(200).json(deviceAssociationToken);
-  }
 }
 
 export default UserController;

@@ -39,6 +39,7 @@ class DeviceService {
     
     const hashedPassword = await hash(password, 8);
 
+    
     const device: IDeviceWithoutPassword  = await this.deviceRepository.createDevice(hashedPassword, userId);
 
     delete device.password;
@@ -96,7 +97,6 @@ class DeviceService {
   }
 
   public async linkDevice(deviceId: string, userId: string): Promise<IDeviceWithoutPassword>{
-    
     const user = await new PrismaClient().users.findUnique({
       where: { id: userId }
     })

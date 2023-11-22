@@ -42,13 +42,6 @@ class RefreshToken{
     return { newUserToken: userToken };
 
   }
-
-  public async generateDeviceAssociationToken(id: string){
-    const jwt_deviceAssociationToken = tokenConfig.jwt_deviceAssociationToken;
-    const associationToken = await TokenProvider.generateToken(jwt_deviceAssociationToken.secret!, id, jwt_deviceAssociationToken.expiresIn);
-
-    return { newAssociationToken: associationToken };
-  }
 }
 
 export default RefreshToken;

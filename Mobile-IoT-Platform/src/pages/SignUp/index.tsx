@@ -27,7 +27,7 @@ const SignUp = ({ navigation } : { navigation: any }) => {
       <ScrollView contentContainerStyle={{ flex: 1 }}>
         <Container>
           <Image source={logoImg} style={{width: 200, height: 200 }} />
-          <Title>Universidade Lusíada</Title>
+          <Title>Sist. Univ. Aquisição, Process. e Monitor. de Variáveis Sensoriais</Title>
           <Input
             autoCapitalize="words"
             name="name"

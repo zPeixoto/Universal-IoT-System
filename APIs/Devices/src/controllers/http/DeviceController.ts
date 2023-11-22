@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 
 import { listOfObservers } from '../coap/DeviceController';
 import DeviceService from '@services/DeviceService';
+import GenerateToken from '@services/GenerateTokens';
 
 class DeviceController{
 
@@ -52,6 +53,13 @@ class DeviceController{
         );
   
         return response.status(201).json(device);
+    }
+
+    public async generateAssociationToken(request: Request, response: Response): Promise<Response>{
+        console.log(request.body.useridd);
+        const deviceAssociationToken = await new GenerateToken().generateDeviceAssociationToken(request.body.useridd);
+    
+        return response.status(200).json(deviceAssociationToken);
     }
 }
 

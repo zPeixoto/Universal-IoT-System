@@ -643,6 +643,7 @@ void callback_dataExchange_MasterToSlave(CoapPacket &packet, IPAddress ip, int p
     war=0x01;
     return;
   }
+  
   Serial.println(packageSerial_doc["content"].as<String>());
   Serial2.println(packageSerial_doc["content"].as<String>());
   coap.sendResponse(ip, port, packet.messageid, NULL, 0, COAP_EMPTY_MESSAGE, COAP_NONE, NULL, 0);
@@ -771,7 +772,7 @@ void handle_unexpected_events(byte err, byte war){
       errorHandler("[ERROR CoAP SERVER] Password de autenticação incorreta", 2000, 500);
       break;
     case 2:
-      errorHandler("An Error has occurred while mounting SPIFFS", 1000, 1000); 
+      errorHandler("[ERROR SPIFFS] Ocorreu um erro durante a montagem do SPIFFS", 1000, 1000); 
       break;
     case 3:
       errorHandler("[DESERIALIZE JSON] Ocorreu um erro na deserialização do objeto", 1000, 1000);
@@ -792,7 +793,7 @@ void handle_unexpected_events(byte err, byte war){
       infoHandler("[WIFI CON FAILED] Não foi possivel conectar com a rede WiFi. Para configurar uma nova rede, faça reset ao dispositivo.", 1000, 1000);
       break;
     case 3:
-      infoHandler("[WIFI CREDENTIALS NOT FOUND] Nenhuma rede WiFi guardada na memória interna. Disposítivo deve ser colocado em modo reset.", 1000, 1000);
+      infoHandler("[WIFI CREDENTIALS NOT FOUND] Nenhuma rede WiFi guardada na memória interna. Dispositivo deve ser colocado em modo reset.", 1000, 1000);
       break;
   }
 }

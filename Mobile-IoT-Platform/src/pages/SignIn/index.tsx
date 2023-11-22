@@ -32,7 +32,7 @@ const SignIn = ({ navigation } : { navigation: any }) => {
       <ScrollView contentContainerStyle={{ flex: 1 }}>
         <Container>
           <Image source={logoImg} style={{width: 220, height: 220 }}/>
-          <Title>Universidade Lusíada</Title>
+          <Title>Sist. Univ. Aquisição, Process. e Monitor. de Variáveis Sensoriais</Title>
 
           <Input
             autoCorrect={false}

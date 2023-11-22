@@ -14,6 +14,7 @@ export const Title = styled.Text`
   color: #111;
   font-family: 'RobotoSlab-Medium';
   margin: 24px 0 24px;
+  text-align: center;
 `;
 
 export const CreateAccountButton = styled.TouchableOpacity`

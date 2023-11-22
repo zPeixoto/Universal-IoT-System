@@ -6,10 +6,5 @@ export default {
 
   jw_refreshUserToken: {
     expiresIn: '30d'
-  },
-
-  jwt_deviceAssociationToken: {
-    secret: process.env.DEVICE_ASSOCIATION_SECRET,
-    expiresIn: '2m',
   }
 };
